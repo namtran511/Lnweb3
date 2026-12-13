@@ -6,7 +6,7 @@
   document.body.append(reader)
   const find = selector => reader.querySelector(selector)
   const all = selector => [...reader.querySelectorAll(selector)]
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const reduced = reducedMotion
   const narrow = matchMedia('(max-width: 1099px)')
   const phone = matchMedia('(max-width: 700px)')
   const smallFilm = matchMedia('(max-width: 600px)')
@@ -33,27 +33,31 @@
   ]
 
   let id, area, anchors, blocks, timer, observer, size, activePanel, lastSection, lastProgress
-  let previousTop = 0, barHeight = 0
   function toolbar() {
     return `<div class="rd-bar">
       <button class="rd-logo" data-rd="exit" aria-label="Quay lại Miền văn"><img src="assets/mark.svg" alt="">Miền văn</button>
       <div class="rd-status"><span>Bài ${pad(id)} / ${String(articles.length).padStart(2,'0')}</span><span id="rd-time"></span></div>
       <div class="rd-tools">
-        <button data-rd="outline" aria-expanded="false" aria-controls="rd-outline" aria-label="Mục lục bài viết" title="Mục lục bài viết">${icon('list')}</button>
-        <button data-rd="style" aria-expanded="false" aria-label="Tùy chỉnh trang đọc" title="Cỡ chữ và màu giấy" aria-controls="rd-style">Aa</button>
-        ${window.soundButton?.() || ''}
-        ${saveButton(id)}
-        <button data-rd="share" title="Chia sẻ bài viết" aria-label="Chia sẻ bài viết">${shareIcon}</button>
-        <button data-rd="exit" aria-label="Đóng bài viết" title="Đóng bài viết">${icon('close')}</button>
+        <button data-rd="outline" aria-expanded="false" aria-controls="rd-outline" aria-label="Mục lục bài viết" title="Mục lục bài viết">${icon('list')}<span>Mục lục</span></button>
+        <button data-rd="style" aria-expanded="false" aria-label="Cỡ chữ và màu giấy" title="Cỡ chữ và màu giấy" aria-controls="rd-style"><b>Aa</b><span>Cỡ chữ</span></button>
+        ${saveButton(id,true)}
+        <button data-rd="more" aria-expanded="false" aria-controls="rd-more"><b>···</b><span>Thêm</span></button>
+        <button data-rd="exit" aria-label="Đóng bài viết" title="Đóng bài viết">${icon('close')}<span>Đóng</span></button>
       </div>
       <div class="rd-track"><div></div></div>
     </div>
     <button class="rd-ribbon" data-rd="ribbon" title="Chuyển mục trong bài" aria-label="Chuyển mục trong bài" aria-controls="rd-outline"></button>
+    <div id="rd-more" class="rd-menu" hidden>
+      <div class="rd-kicker">Bài ${pad(id)} · <span id="rd-remaining"></span></div>
+      <button data-rd="share">${shareIcon} Chia sẻ bài viết</button>
+      ${window.soundButton?.(true) || ''}
+      <button data-rd="guide">${icon('book')} Hướng dẫn đọc</button>
+    </div>
     <div id="rd-style" class="rd-menu" hidden>
       <div class="rd-kicker">Cỡ chữ</div>
       <div class="rd-sizes"><button data-scale="-1" aria-label="Giảm cỡ chữ">A−</button><output></output><button data-scale="1" aria-label="Tăng cỡ chữ">A+</button></div>
       <div class="rd-kicker">Màu giấy</div>
-      <div class="rd-themes"><button data-paper="ivory">Ngà</button><button data-paper="white">Trắng</button><button data-paper="night">Đêm</button></div>
+      <div class="rd-themes"><button data-paper="ivory">Ngà</button><button data-paper="white">Trắng</button><button data-paper="lamp">Đèn vàng</button><button data-paper="night">Đêm</button></div>
     </div>`
   }
 
@@ -82,7 +86,7 @@
   }
   smallFilm.addEventListener('change', () => chooseScene(Number(find('[data-side][aria-pressed=true]')?.dataset.side || 0)))
 
-  function typeset() {
+  function typeset(showTips) {
     const a = articles[id]
     const paper = find('.reading')
     const isProfile = a.section === 3
@@ -153,6 +157,7 @@
     }
     find('#rd-outline').innerHTML = `<button data-rd="contents">${icon('book')} Mục lục số</button><div class="rd-kicker">Trong bài</div>${anchors.map(({name},i) => `<button data-jump="${i}">${name}</button>`).join('')}`
     window.decorateStory?.(id,paper,source)
+    decorateReading(id,paper,showTips)
     blocks = [find('.rd-intro'), ...find('.rd-body').children]
   }
   function setPanel(panel) {
@@ -160,7 +165,7 @@
     const ribbon = find('.rd-ribbon')
     ribbon.title = narrow.matches ? 'Chuyển mục trong bài' : 'Về đầu mục đang đọc'
     ribbon.setAttribute('aria-label',ribbon.title)
-    for (const key of ['outline','style']) {
+    for (const key of ['outline','style','more']) {
       find('#rd-'+key).hidden = key !== panel && (key !== 'outline' || narrow.matches)
       find('[data-rd="'+key+'"]').setAttribute('aria-expanded', key === panel)
     }
@@ -179,7 +184,7 @@
   }
   // Position is relative to the paragraph, so a type-size change does not lose the thread.
   function topOf(el) {
-    return el.getBoundingClientRect().top-area.getBoundingClientRect().top+area.scrollTop-barHeight
+    return el.getBoundingClientRect().top-area.getBoundingClientRect().top+area.scrollTop
   }
   function sourceAt(index,withPlate=false) {
     if (withPlate) {
@@ -197,24 +202,8 @@
     setPanel(null)
     area.focus({preventScroll:true})
     area.scrollTop = el.closest('.rd-intro') ? 0 : topOf(el.closest('.rd-compare') || el)-28
-    revealBar()
     follow()
     return true
-  }
-  function revealBar() {
-    reader.classList.remove('rd-quiet')
-    previousTop = area.scrollTop
-  }
-  function updateBar() {
-    if (!phone.matches) return
-    const top = area.scrollTop
-    // Movement of the bar must not alter the height or position of the page.
-    if (activePanel || top < 80 || area.scrollHeight-top-area.clientHeight < 86 || previousTop-top > 6)
-      revealBar()
-    else if (top-previousTop > 22) {
-      reader.classList.add('rd-quiet')
-      previousTop = top
-    }
   }
   function capture() {
     const fraction = Math.min(1, Math.max(0, area.scrollTop/Math.max(1,area.scrollHeight-area.clientHeight)))
@@ -243,8 +232,17 @@
     if (lastProgress !== p) {
       // Keep the first completion on the shelf even when starting a reread.
       if (p >= 99 && lastProgress < 99) storage.set('finished-'+id,true)
+      if (p===100 && lastProgress<100) {
+        const end = find('.rd-end')
+        if (end.hidden) {
+          end.hidden = false
+          if (ids.every(hasFinished)) end.classList.add('whole-issue')
+          area.scrollTop += area.scrollHeight-area.clientHeight-length
+        }
+      }
       const remaining = Math.ceil((1-position)*articles[id].minutes)
       find('#rd-time').textContent = p===100 ? 'Đã đọc xong' : (p ? p+'% · Còn '+remaining : remaining)+' phút'+(p?'':' đọc')
+      find('#rd-remaining').textContent = find('#rd-time').textContent
       lastProgress = p
     }
     const active = Math.max(0,anchors.findLastIndex(({el}) => topOf(el) <= area.scrollTop+Math.min(115,area.clientHeight*.2)))
@@ -268,22 +266,22 @@
     clearTimeout(timer)
     observer?.disconnect()
     lastSection = lastProgress = -1
-    reader.classList.remove('rd-quiet')
+    reader.dataset.story = id
     if (find('.toast')) document.body.append(find('.toast'))
     reader.innerHTML = toolbar()+'<aside id="rd-outline" class="rd-menu" aria-label="Mục lục bài viết"></aside><div class="rd-scroll" tabindex="0"><article class="reading"></article></div>'
-    if (turn && !reduced.matches) {
+    if ((turn || returningPanel?.state.type==='saved') && !reduced.matches) {
       const fold = document.createElement('div')
-      fold.className = 'rd-fold '+turn
+      fold.className = 'rd-fold '+(turn || 'next')
       fold.addEventListener('animationend', () => fold.remove(), {once:true})
+      fold.addEventListener('animationcancel', () => fold.remove(), {once:true})
       reader.append(fold)
     }
     area = find('.rd-scroll')
-    typeset()
+    typeset(!target || target==='start')
     setPanel(null)
     setSize(storage.get('font',19))
     setTheme(storage.get('paper','ivory'))
     if (!reader.open) reader.showModal()
-    barHeight = phone.matches ? find('.rd-bar').offsetHeight : 0
     area.focus({preventScroll:true})
     const activeArea = area
     const destination = target?.match?.(/^photo(\d+)$/)?.[1]
@@ -297,9 +295,11 @@
       if (focus) {
         const isCover = focus.closest('.rd-intro')
         area.scrollTop = isCover ? 0 : topOf(focus.closest('.rd-compare') || focus)-28
-      } else if (!target && saved?.fraction > 0 && Math.round(saved.fraction*100) < 99) restore(saved)
+      } else if (!target && saved?.fraction > 0 && Math.round(saved.fraction*100) < 99) {
+        restore(saved)
+        markReturn(area,blocks[saved.block])
+      }
       else area.scrollTop = 0
-      previousTop = area.scrollTop
       follow()
     }
     arrange()
@@ -315,9 +315,11 @@
         }
       })
     }
+    area.addEventListener('toggle',() => {
+      if (area===activeArea && reader.open) follow()
+    },true)
     area.addEventListener('scroll',() => {
       if (area!==activeArea || !reader.open) return
-      updateBar()
       follow()
       clearTimeout(timer)
       timer = setTimeout(remember,160)
@@ -329,7 +331,7 @@
           observer.unobserve(entry.target)
         }
       }, {root:area,threshold:.06})
-      all('.rd-body blockquote,.rd-body .figures,.rd-year').forEach(el => observer.observe(el))
+      all('.rd-body blockquote,.rd-body .figures,.rd-year,.ink-plate,.rd-compare,.rd-intro figure').forEach(el => observer.observe(el))
     }
     window.refreshPhotoNotes?.(destination)
     window.dispatchEvent(new CustomEvent('story-open',{detail:{id,target}}))
@@ -347,8 +349,6 @@
     setPanel(null)
     find('[data-rd="'+previous+'"]')?.focus({preventScroll:true})
   }
-  reader.addEventListener('focusin', revealBar)
-  reader.addEventListener('keydown', revealBar)
   // Leave ordinary reading, selection, pinch zoom and edge gestures alone.
   let swipe
   reader.addEventListener('touchstart',event => {
@@ -379,7 +379,6 @@
     else exitReader()
   })
   reader.addEventListener('click', async e => {
-    revealBar()
     const el = e.target.closest('button')
     const d = el?.dataset || {}
     const command = d.rd
@@ -400,10 +399,15 @@
       setPanel(null)
       openView('toc')
     }
-    else if (command==='outline' || command==='style') {
+    else if (command==='guide') {
+      setPanel(null)
+      openView(command)
+    }
+    else if (command==='outline' || command==='style' || command==='more') {
       setPanel(command===activePanel ? null : command)
       if (activePanel) find('#rd-'+activePanel+' button:not(:disabled)')?.focus({preventScroll:true})
     } else if (command==='share') {
+      dismissPanel()
       const url = location.href
       try {
         if (navigator.share) await navigator.share({title:articles[id].title,url})
@@ -419,9 +423,12 @@
       const target = Number(d.jump)
       area.focus({preventScroll:true})
       area.scrollTo({top:target ? topOf(anchors[target].el)-24 : 0, behavior:reduced.matches?'auto':'smooth'})
+    } else if ('passage' in d) {
+      jumpToSource(+d.passage,true)
     } else if ('scale' in d) {
       const place = capture()
       setSize(size+Number(d.scale))
+      if (!reduced.matches) find('.rd-body').animate?.([{opacity:.72},{opacity:1}],{duration:200})
       restore(place)
       follow()
       storage.set('font',size)
@@ -433,8 +440,6 @@
   })
   window.addEventListener('resize',() => {
     if (!reader.open) return
-    barHeight = phone.matches ? find('.rd-bar').offsetHeight : 0
-    if (!phone.matches) revealBar()
     follow()
   })
   window.addEventListener('pagehide',remember)

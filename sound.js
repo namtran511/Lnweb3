@@ -1,7 +1,7 @@
 // All cues are synthesized locally. No audio context exists until the reader presses Play.
 ;(() => {
   const Audio = window.AudioContext || window.webkitAudioContext
-  const tracks = {river:'Nước sông', birds:'Chim xa', page:'Lật trang', pen:'Bút trên giấy'}
+  const tracks = {river:'Nước sông', birds:'Chim xa', page:'Lật trang', pen:'Bút trên giấy', shutter:'Màn trập', crickets:'Dế đêm'}
   const levels = Object.keys(tracks)
   const prefs = storage.get('sound', {}) || {}
   const selected = Object.fromEntries(levels.map(k => [k, prefs[k] !== false]))
@@ -121,7 +121,7 @@
       }
     }
     function flock() {
-      if (selected.birds) birdsong()
+      if (selected.birds && cover.dataset.light!=='night') birdsong()
       later(flock,rand(13,32))
     }
     function page() {
@@ -139,7 +139,21 @@
         brush('pen',t+at,.085,660,520,.25,0,.16,1.15)
       }
     }
-    const accents = {birds:birdsong,page,pen}
+    function shutter() {
+      const t = context.currentTime+.012
+      brush('shutter',t,.06,1900,720,.43,0,.1)
+      brush('shutter',t+.075,.11,3100,540,.5,.1,.07)
+    }
+    function cricket() {
+      const pan = rand(-.7,.7), start = context.currentTime+.01
+      for (let n=0;n<4;n++)
+        whistle('crickets',start+n*.047,.031,.024,pan,3820,4010,3950,.23)
+    }
+    function evening() {
+      if (selected.crickets && cover.dataset.light==='night') cricket()
+      later(evening,rand(3,8))
+    }
+    const accents = {birds:birdsong,page,pen,shutter,crickets:cricket}
     function update() {
       master.gain.setTargetAtTime(.85*volume/100,context.currentTime,.06)
       for (const key of levels)
@@ -156,6 +170,7 @@
     update()
     later(lap,.32)
     later(flock,1.5)
+    later(evening,.6)
     return {context,close,update,cue:key => accents[key]?.()}
   }
 
@@ -169,6 +184,8 @@
     birds:'<path d="M2 10q6-1 10 6q2-7 10-9M9 5q3 0 5 3q1-3 5-4"/>',
     page:'<path d="M12 6Q8 3 2 5v14q6-2 10 1q4-3 10-1V5q-6-2-10 1v14"/>',
     pen:'<path d="m14 4 6 6M3 21l3-12L16 2l6 6-7 10-12 3 7-7"/><circle cx="11" cy="13" r="1.5"/>',
+    crickets:'<path d="M3 17l5-9 5 9m-8-3 12-3 3 5H9m8-5 1-5m-1 6 5-4"/>',
+    shutter:'<rect x="2" y="6" width="20" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6V3h8v3"/>',
     exit:'<path d="M5 5l14 14M5 19 19 5"/>'
   }
   function glyph(key) {
@@ -193,10 +210,12 @@
   const message = panel.querySelector('.snd-feedback')
   const active = () => Boolean(mix && volume)
   const label = () => active() ? 'Âm thanh đang bật' : 'Âm thanh đang tắt'
-  window.soundButton = () => `<button class="sound-button${active()?' snd-enabled':''}" type="button" data-sound-toggle title="${label()}" aria-label="${label()}" aria-haspopup="dialog" aria-controls="sound-panel" aria-expanded="false">${glyph(active()?'on':'muted')}</button>`
+  window.soundButton = (withLabel=false) => `<button class="sound-button${active()?' snd-enabled':''}" type="button" data-sound-toggle title="${label()}" aria-label="${label()}" aria-haspopup="dialog" aria-controls="sound-panel" aria-expanded="false">${glyph(active()?'on':'muted')}${withLabel?'<span>'+label()+'</span>':''}</button>`
   function refresh() {
     document.querySelectorAll('[data-sound-toggle]').forEach(button => {
-      button.innerHTML = glyph(active()?'on':'muted')
+      button.querySelector('svg').outerHTML = glyph(active()?'on':'muted')
+      const text = button.querySelector('span')
+      if (text) text.textContent = label()
       button.title = label()
       button.setAttribute('aria-label',label())
       button.classList.toggle('snd-enabled',active())
@@ -226,7 +245,7 @@
       refresh()
       await current.context.resume()
       if (current !== mix) return
-      if (!selected.river && !selected.birds) mix.cue(selected.page ? 'page' : 'pen')
+      if (!selected.river && !selected.birds) mix.cue(levels.find(k=>selected[k]))
     } catch {
       stop(true)
       message.textContent = 'Trình duyệt chưa phát được âm thanh. Hãy thử lại trong một thẻ mới.'

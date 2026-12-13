@@ -14,7 +14,7 @@ function shelfHTML() {
     return `<button data-shelf="${key}" aria-pressed="${key===view.shelf}">${name}${n?' <span>'+n+'</span>':''}</button>`
   }).join('')
   const result = view.shelf==='quotes' ? window.quotesHTML?.() :
-    list.length ? list.map(i=>`<div class="saved-row">${rows([i])}${saveButton(i)}</div>`).join('') :
+    list.length ? bookcase(list) + list.map(i=>`<div class="saved-row">${rows([i])}${saveButton(i)}</div>`).join('') :
     `<div class="empty">${icon('book')}<p>${empty}</p><button class="read-link" data-open="toc">Mở mục lục ${icon('right')}</button></div>`
   return `<div class="shelf-tabs" role="group" aria-label="Kệ sách">${buttons}</div>${result || ''}
     <p class="shelf-local">Lưu trên trình duyệt này</p>`
@@ -152,12 +152,6 @@ $('.river-stops').innerHTML = routePlates.map((n,j)=>{
 }).join('')
 function decorateStory(id,paper,source) {
   window.decorateQuotes?.(id,paper,source)
-  if (!window.quoteCount?.()) {
-    const tip = document.createElement('span')
-    tip.className = 'rd-hint'
-    tip.textContent = matchMedia('(pointer:coarse)').matches ? 'Nhấn giữ một đoạn để lưu vào Kệ sách.' : 'Bôi đen một câu để lưu vào Kệ sách.'
-    paper.querySelector('.rd-deck').append(tip)
-  }
   handPrints.forEach(({i,src,title},n)=>{
     if (i!==id) return
     const station = routePlates.indexOf(n)

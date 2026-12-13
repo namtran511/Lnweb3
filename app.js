@@ -4,6 +4,8 @@ const ids = articles.map((_, i) => i)
 const pad = n => String(n + 1).padStart(2, '0')
 const inSection = s => ids.filter(i => articles[i].section === s)
 const paths = {
+  pen: '<path d="m15 3 6 6M3 21l3-12 10-7 6 6-7 10-12 3 7-7"/><circle cx="11" cy="13" r="1.5"/>',
+  atlas: '<path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.6"/><path d="m16 16 5.5 5.5"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   up: '<path d="M12 21V3m-7 7 7-7 7 7"/>',
@@ -29,9 +31,9 @@ const storage = {
   }
 }
 const saved = new Set(storage.get('saved', []).filter(i => ids.includes(i)))
-function saveButton(i) {
+function saveButton(i, withLabel=false) {
   const label = saved.has(i) ? 'Bỏ lưu bài viết' : 'Lưu bài viết'
-  return `<button data-save="${i}" title="${label}" aria-label="${label}" aria-pressed="${saved.has(i)}">${icon('bookmark')}</button>`
+  return `<button data-save="${i}" title="${label}" aria-label="${label}" aria-pressed="${saved.has(i)}">${icon('bookmark')}${withLabel?'<span>'+(saved.has(i)?'Đã lưu':'Lưu bài')+'</span>':''}</button>`
 }
 
 $('#chapter-grid').innerHTML = sections.map((name, s) =>
@@ -42,6 +44,7 @@ $('#chapter-grid').innerHTML = sections.map((name, s) =>
 
 const menu = $('#menu'), toggle = $('#sectionsToggle')
 menu.innerHTML = sections.map((name, s) => `<button data-section="${s}"><span>${pad(s)}</span>${name}</button>`).join('')
+menu.insertAdjacentHTML('beforeend','<button data-open="map">'+icon('atlas')+' Bản đồ văn chương</button>')
 function showMenu(show) {
   toggle.setAttribute('aria-expanded', String(show))
   menu.hidden = !show
@@ -58,7 +61,8 @@ let view, previous = [], closeTimer, noticeTimer
 function rows(indexes) {
   return indexes.map(i => {
     const a = articles[i]
-    return `<button class="row" data-read="${i}">
+    const percent = progress(i)
+    return `<button class="row${percent>0 && percent<99?' dog-ear':''}" data-read="${i}">
       <span class="index">${pad(i)}</span><span><strong>${a.title}</strong>${a.subtitle ? `<span class="subtitle">${a.subtitle}</span>` : ''}
       <span class="meta">${progressText(i)}</span></span>${icon('right')}</button>`
   }).join('')
@@ -131,6 +135,15 @@ function openView(type, id, restore) {
       title = 'Tìm kiếm'
       body = `<label class="searchbox">${icon('search')}<input id="query" type="search" placeholder="Tên bài, nhà văn, từ khóa…" aria-label="Tìm trong tạp chí"></label><div id="results"></div>`
       break
+    case 'guide':
+      title = 'Hướng dẫn đọc'
+      body = readingGuide()
+      break
+    case 'map':
+      title = 'Bản đồ văn chương'
+      view.id = id ?? 0
+      body = literaryMap(view.id)
+      break
     case 'toc':
       title = 'Mục lục'
       body = contents()
@@ -143,7 +156,7 @@ function openView(type, id, restore) {
       title = 'Ban biên tập'
       body = `<p class="editor-line">Diện mạo văn xuôi đương đại Việt Nam</p>
         <div class="people">${editors.map((name,i)=>`<div><span class="index">${pad(i)}</span>${name}</div>`).join('')}</div>
-        <p class="credits">Ảnh tư liệu từ bản thảo của nhóm. Tranh bìa, tranh chuyên mục và bộ ký họa được tạo bằng AI. Chữ Lora, Be Vietnam Pro, Playwrite VN và IBM Plex Mono.</p>
+        <p class="credits">Ảnh tư liệu từ bản thảo của nhóm. Tranh bìa, tranh chuyên mục và bộ ký họa được tạo bằng AI. Sơ đồ dùng đường bờ biển từ Natural Earth. Chữ Lora, Be Vietnam Pro, Playwrite VN và IBM Plex Mono.</p>
         <div class="all-credits"><button class="read-link" data-open="archive">Phòng tư liệu ${icon('right')}</button>
           <a class="read-link" href="#closing">Trang cuối và bản PDF ${icon('right')}</a></div>`
       break
@@ -153,10 +166,11 @@ function openView(type, id, restore) {
       break
     case 'mobile':
       title = 'Miền văn'
-      body = '<div class="links"><a href="#home">Trang chủ</a><a href="#sections">Chuyên mục</a><a href="#letter">Lời ngỏ</a><a href="#articles">Bài viết</a><a href="#journey">Miền sông nước</a><button data-open="toc">Mục lục</button><button data-open="archive">Phòng tư liệu</button><a href="#closing">Trang cuối và bản PDF</a><button data-open="editors">Ban biên tập</button></div>'
+      body = '<div class="links"><a href="#home">Trang chủ</a><a href="#sections">Chuyên mục</a><a href="#letter">Lời ngỏ</a><a href="#articles">Bài viết</a><a href="#journey">Miền sông nước</a><button data-open="map">Bản đồ văn chương</button><button data-open="toc">Mục lục</button><button data-open="archive">Phòng tư liệu</button><a href="#closing">Trang cuối và bản PDF</a><button data-open="editors">Ban biên tập</button></div>'
       break
     default: return
   }
+  modal.dataset.view = type
   bar.innerHTML = (previous.length ? `<button data-back aria-label="Quay lại">${icon('left')}</button>` : '') +
     `<span class="toolbar-title">Miền văn <b>✦</b> Số 01</span><button data-close aria-label="Đóng">${icon('close')}</button>`
   scrollArea.innerHTML = `<div class="sheet"><h2 id="dialog-title">${title}</h2>${body}</div>`
@@ -204,9 +218,11 @@ function toggleSaved(i) {
     el.setAttribute('aria-pressed', saved.has(i))
     el.title = saved.has(i) ? 'Bỏ lưu bài viết' : 'Lưu bài viết'
     el.setAttribute('aria-label',el.title)
+    const caption = el.querySelector('span')
+    if (caption) caption.textContent = saved.has(i)?'Đã lưu':'Lưu bài'
   })
   if (modal.open && view?.type === 'saved') refreshShelf()
-  notice(ok ? (saved.has(i) ? 'Đã lưu bài viết' : 'Đã bỏ lưu') : 'Chỉ lưu trong phiên này')
+  notice(ok ? (saved.has(i) ? 'Đã lưu bài vào Kệ sách' : 'Đã bỏ lưu') : 'Chỉ lưu trong phiên này')
 }
 document.addEventListener('click', event => {
   const el = event.target.closest('button, a')
@@ -288,7 +304,11 @@ window.addEventListener('DOMContentLoaded',route)
 window.addEventListener('popstate',route)
 window.addEventListener('hashchange',route)
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const reducedMotion = {
+  get matches() { return systemMotion.matches || document.documentElement.hasAttribute('data-still') }
+}
+document.documentElement.toggleAttribute('data-still',storage.get('still',false))
 const cover = $('.hero')
 const sectionsTop = $('#sections')
 const feature = $('#articles')
@@ -301,7 +321,7 @@ function updateNav() {
 }
 window.addEventListener('scroll', updateNav, {passive:true})
 updateNav()
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
+if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry=>{
     if (entry.target===cover) {
       cover.querySelector('.skyscape').classList.toggle('idle',!entry.isIntersecting)

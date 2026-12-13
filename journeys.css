@@ -1,0 +1,43 @@
+#menu [data-open=map] {color:var(--wine)}
+.map-link {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:10px 15px;min-height:46px;border:1px solid currentColor;border-radius:3px;
+  font:500 14px/1.5 var(--sans);color:var(--wine)
+}
+.map-link:hover {background:#b2723815;transform:translateY(-2px)}
+.map-link {margin-top:34px}
+.map-link .right {width:18px;margin-left:8px}
+#panels[data-view=section] .banner {animation:ink-wash .62s both}
+@keyframes ink-wash {from {clip-path:ellipse(15% 30% at 31% 50%);filter:sepia(.68)} to {clip-path:ellipse(100% 140% at 31% 50%)}}
+
+/* An atlas plate and a facing page of reading notes. */
+#panels[data-view=map] {width:min(94vw,810px)}
+#panels[data-view=map] h2 {margin-bottom:8px}
+.map-intro {color:var(--brown);font:italic 17px/1.5 var(--serif)}
+.atlas {display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;margin-top:20px}
+.atlas-sheet {position:relative;background:linear-gradient(20deg,#bc914e1a,#83a3aa17),url(assets/paper.webp);aspect-ratio:330/374;border:3px double var(--line)}
+.atlas-sheet svg {position:absolute;inset:0;width:100%;height:100%}
+.atlas-caption {position:absolute;bottom:6px;right:10px;color:var(--muted);font:italic 12px var(--serif)}
+.atlas-sheet button {display:flex;align-items:center;position:absolute;height:44px;transform:translate(-50%,-50%);width:44px;justify-content:center}
+.atlas-sheet button:before {content:"";height:11px;width:11px;border-radius:50%;border:2px solid #fff4de;background:#795436;box-shadow:0 0 0 1px #a3774c}
+.atlas-sheet button span {position:absolute;left:34px;white-space:nowrap;font:600 14px var(--serif);padding:6px;background:#fff2d8d9;box-shadow:0 2px 4px #28130421}
+.atlas-sheet .left span {left:auto;right:34px}
+.atlas-sheet button:first-of-type span {right:auto;left:11px;bottom:34px}
+.atlas-sheet button:is(:hover,[aria-pressed=true]) span {background:var(--wine);color:var(--paper)}
+.atlas-sheet [aria-pressed=true]:before {background:#912a18;box-shadow:0 0 0 5px #8f3f2642;animation:stamp .35s both}
+.map-note img {display:block;height:150px;max-width:90%;object-fit:contain;padding:5px;border:1px solid var(--line);background:var(--grain);box-shadow:2px 4px 12px #321c1222;transform:rotate(-2deg);margin:0 0 19px 4px;animation:expose .55s}
+.map-note small {font:500 12px/1.55 var(--sans);color:var(--wine);letter-spacing:.035em}
+.map-note h3 {margin:8px 0;font:600 clamp(21px,2vw,28px)/1.25 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.map-note p {font:400 17px/1.6 var(--serif);text-wrap:pretty}
+.map-note .read-link {margin-top:8px}
+@media(max-width:600px){
+  #panels[data-view=map] .sheet {padding:12px 17px 18px}
+  .atlas {display:block;margin-top:12px}
+  .atlas-sheet {margin:auto;width:min(100%,270px)}
+  .atlas-sheet button span {font-size:13px}
+  .atlas-sheet .left span {right:31px}
+  .atlas-sheet button:first-of-type span {bottom:29px}
+  .map-note {margin-top:18px}
+  .map-note img {float:right;margin:4px 0 10px 12px;max-width:27%;height:auto;max-height:110px}
+  .map-note p,.map-intro {font-size:16px}
+}

@@ -156,7 +156,6 @@ body:has(dialog[open]) .grain-screen,.idle .grain-screen {animation-play-state:p
   .open-book.opened .book-cover {transform:translateZ(15px)}
 }
 
-#reader .rd-hint {display:block;font:400 13px/1.65 var(--sans);margin:20px 0 0;color:var(--muted);text-wrap:balance}
 #panels .all-credits {display:flex;flex-wrap:wrap;gap:0 25px}
 @media(max-width:700px) {
  .end-sign .seal {flex-shrink:0}

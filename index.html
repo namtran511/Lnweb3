@@ -16,6 +16,9 @@
   <link rel="stylesheet" href="quotes.css">
   <link rel="stylesheet" href="closing.css">
   <link rel="stylesheet" href="sound.css">
+  <link rel="stylesheet" href="cover.css">
+  <link rel="stylesheet" href="journeys.css">
+  <link rel="stylesheet" href="reading.css">
   <script src="issue.js" defer></script>
   <script src="notes.js" defer></script>
   <script src="app.js" defer></script>
@@ -25,6 +28,9 @@
   <script src="quotes.js" defer></script>
   <script src="closing.js" defer></script>
   <script src="edition.js" defer></script>
+  <script src="cover.js" defer></script>
+  <script src="journeys.js" defer></script>
+  <script src="reading.js" defer></script>
 </head>
 <body id="home">
   <svg class="press-filters" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -66,7 +72,10 @@
     <section class="hero" aria-labelledby="name">
       <div class="landscape" aria-hidden="true">
         <div class="skyscape">
+          <div class="sky-tone"></div>
           <div class="sunlight"></div>
+          <div class="moonlight"></div>
+          <div class="fireflies"></div>
           <div class="mist"></div><div class="grain-screen"></div>
           <div class="swallows"><i></i><i></i><i></i></div>
           <svg class="ripples" preserveAspectRatio="none" viewBox="0 0 1000 400" fill="none" stroke-linecap="round">
@@ -78,6 +87,19 @@
             <g stroke="#ffeccc">
               <ellipse cx="776" cy="311.5" rx="20" ry="1.5"/>
               <ellipse cx="776" cy="311.5" rx="24" ry="2"/>
+            </g>
+            <g class="river-leaf">
+              <path fill="#865025" d="M-7 0Q-2-7 6-2Q5 4-7 0M4-1l5 2-1 1Z"/>
+              <path stroke="#ebbc74" stroke-width=".5" d="M-6 0Q0-2 5-1"/>
+            </g>
+            <ellipse class="leaf-ring" cx="826" cy="337" rx="17" ry="2" stroke="#fff1c7"/>
+            <g class="butterfly" fill="#b96121" stroke="#4a291a" stroke-width=".9">
+              <path d="M0 0Q-5-9-10-7Q-11-2-7-1Q-9 4-5 4Q-2 4 0 0Z"/>
+              <path d="M0 0Q5-9 10-7Q11-2 7-1Q9 4 5 4Q2 4 0 0Z"/>
+              <path d="M-2-4L0 0 2-4M0 0v3"/>
+            </g>
+            <g class="lamps" fill="#ffda81">
+              <path d="M864 222h4v9h-4zM953 224h4v15h-4zM959 223h3v16h-3z"/>
             </g>
           </svg>
         </div>
@@ -94,6 +116,26 @@
           <button class="outline" data-open="toc"><i data-icon="list"></i>Mục lục</button>
         </div>
         <div class="seal" aria-hidden="true"><span>Miền</span><span>văn</span></div>
+      </div>
+      <div class="cover-controls">
+        <label class="light-picker">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+          <span id="light-name"></span><i data-icon="down"></i>
+          <select id="light" aria-label="Chọn ánh sáng bìa">
+            <option value="auto">Theo giờ máy</option>
+            <option value="morning">Bình minh</option>
+            <option value="day">Ban ngày</option>
+            <option value="evening">Hoàng hôn</option>
+            <option value="night">Đêm trăng</option>
+          </select>
+        </label>
+        <button class="motion" type="button" title="Tạm dừng hiệu ứng">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z"/><path d="M6 4l14 8-14 8z"/>
+          </svg>
+        </button>
       </div>
     </section>
     <div class="wrap" id="resume" hidden></div>
@@ -122,11 +164,23 @@
         </button>
         <button class="open-label">Mở mục lục <i data-icon="right"></i></button>
       </div>
-      <div class="letter-text">
-        <h2>Lời ngỏ</h2>
-        <p>Nhĩ nhìn sang bãi bồi bên kia sông. Mây cất tiếng gọi đò về bến cũ. Chị em Nương theo đàn vịt qua những cánh đồng không tên.</p>
-        <p>Ba cảnh đời, ba miền sông nước. Từ những cuộc đi và về ấy, mời bạn cùng <em>Miền văn</em> đọc lại những đổi thay của văn xuôi Việt Nam sau 1975.</p>
-        <button class="signature" data-open="editors">Ban biên tập Miền văn</button>
+      <div class="post">
+        <button class="envelope" aria-expanded="false" aria-controls="welcome">
+          <span class="envelope-art" aria-hidden="true">
+            <span class="tucked">Miền văn</span>
+            <span class="sides"></span><span class="flap"></span>
+            <span class="wax"><img src="assets/mark.svg" alt=""></span>
+            <span class="address">Gửi bạn đọc</span>
+          </span>
+          <span class="post-label">Mở thư · Lời ngỏ <i data-icon="right"></i></span>
+        </button>
+        <div class="letter-text" id="welcome" hidden>
+          <button class="refold" aria-label="Gấp thư"><i data-icon="close"></i> Gấp thư</button>
+          <h2 tabindex="-1">Lời ngỏ</h2>
+          <p>Nhĩ nhìn sang bãi bồi bên kia sông. Mây cất tiếng gọi đò về bến cũ. Chị em Nương theo đàn vịt qua những cánh đồng không tên.</p>
+          <p>Ba cảnh đời, ba miền sông nước. Từ những cuộc đi và về ấy, mời bạn cùng <em>Miền văn</em> đọc lại những đổi thay của văn xuôi Việt Nam sau 1975.</p>
+          <button class="signature" data-open="editors">Ban biên tập Miền văn</button>
+        </div>
       </div>
     </section>
     <section class="wrap spread" id="articles" aria-labelledby="featured">
@@ -166,6 +220,7 @@
       <h2 id="journey-title" class="ornate long-title">Miền sông nước</h2>
       <p>Từ bãi bồi bên sông Hồng đến đồng nước miền Tây, mỗi điểm dừng mở ra một đoạn văn.</p>
       <div class="river-stops"></div>
+      <button class="map-link" data-open="map"><i data-icon="atlas"></i>Bản đồ văn chương <i data-icon="right"></i></button>
     </section>
     <section class="wrap portraits">
       <h2 class="ornate long-title">Chân dung nhà văn</h2>

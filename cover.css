@@ -1,0 +1,148 @@
+/* Keep all the lights, including the windows, registered to the original print. */
+.skyscape {isolation:isolate;overflow:hidden}
+.sky-tone,.moonlight,.fireflies {position:absolute;inset:0}
+.sky-tone {mix-blend-mode:multiply;transition:background-color .9s}
+.hero[data-light=morning] .sky-tone {background:linear-gradient(#ebcaac,transparent 50%,#fab36450)}
+.hero[data-light=morning] .sunlight {background:radial-gradient(ellipse 24% 38% at 57% 46%,#ffdc84de,transparent),conic-gradient(from 177deg at 66% 7%,transparent 3deg,#ffdd8f5e 8deg,transparent 12deg,#ffe4ac5e 17deg,transparent 21deg,#ffce6e38 24deg,transparent 30deg)}
+.hero[data-light=morning] .mist {height:34%;top:41%;background:radial-gradient(ellipse farthest-side,#fffbe5ed,transparent)}
+.hero[data-light=evening] .sky-tone {background:linear-gradient(#734552,#e58350 33%,#ffd37c 49%,#ef8c53 77%,#964a40)}
+.hero[data-light=evening] .sunlight {background:radial-gradient(ellipse 18% 30% at 57% 46%,#ffc836,transparent),radial-gradient(ellipse 3% 28% at 57% 92%,#ffcb76,transparent)}
+.hero[data-light=evening] .landscape:after {background:linear-gradient(90deg,#ffebcbfa,#ffebcbe6 34%,transparent 61%)}
+.hero[data-light=night] {background:linear-gradient(100deg,#131e30f2,#183958ed),url(assets/paper.webp);--wine:#ffcb91}
+.hero[data-light=night] .sky-tone {background:linear-gradient(#142c55,#4c89bb 62%,#285689 86%,#132e57)}
+.hero[data-light=night] .landscape:after {background:linear-gradient(90deg,#142238fa,#182f49ee 32%,transparent 63%)}
+.hero[data-light=night] :is(.swallows,.sunlight,.river-leaf,.leaf-ring,.butterfly) {display:none}
+.hero[data-light=night] .mist {opacity:.15;animation-name:night-mist}
+@keyframes night-mist {to {opacity:.3;transform:translateX(25%)}}
+.moonlight,.lamps,.fireflies {display:none}
+.hero[data-light=night] .moonlight {
+  display:block;
+  background:radial-gradient(circle at 57.4% 46%,#fffce6 0 1.85%,#e8edfd85 2.05%,#d4e3ff28 5%,transparent 14%),
+    radial-gradient(ellipse 3% 25% at 57% 91%,#e4effe70,transparent),
+    radial-gradient(ellipse 2% 8% at 95.7% 58%,#ffab2cb0,transparent),
+    radial-gradient(ellipse 1.8% 6% at 86.6% 57%,#ffb854a3,transparent);
+}
+.hero[data-light=night] :is(.fireflies,.lamps) {display:block}
+.lamps {filter:drop-shadow(0 0 3px #ffc255)}
+.fireflies i {position:absolute;width:3px;height:3px;background:#fffbd0;border-radius:50%;box-shadow:0 0 4px 2px #ffcd4bca,0 0 14px 6px #ffe74c46;animation:firefly ease-in-out infinite}
+@keyframes firefly {
+  0%,100% {opacity:.12}
+  33% {opacity:1;transform:translate(12px,7px)}
+  60% {opacity:.04;transform:translate(29px,-5px)}
+  76% {opacity:.88;transform:translate(16px,-16px)}
+}
+.hero[data-light=night] .cover :is(h1,p) {color:#fff4de}
+.hero[data-light=night] .primary {color:#231804;border-color:#ffe0ad}
+.hero[data-light=night] .primary:hover {background:#ffdbaa}
+.hero[data-light=night] .outline {color:#fff4de;border-color:#fff4de;background:#15253eb5}
+.hero[data-light=night] .outline:hover {background:#14273c}
+.hero[data-light=night] .seal {color:#ffb782;mix-blend-mode:screen}
+.river-leaf,.leaf-ring {opacity:0;animation:leaf-fall 16s linear infinite}
+.leaf-ring {transform-origin:826px 337px;animation-name:leaf-wake}
+@keyframes leaf-fall {
+  0%,18% {opacity:0;transform:translate(742px,92px)}
+  21% {opacity:1;transform:translate(750px,107px) rotate(-22deg)}
+  30% {transform:translate(804px,157px) rotate(54deg)}
+  35% {transform:translate(797px,190px) rotate(107deg)}
+  43% {transform:translate(759px,236px) rotate(199deg)}
+  50% {transform:translate(793px,278px) rotate(317deg)}
+  57% {transform:translate(833px,316px) rotate(368deg)}
+  60% {opacity:1;transform:translate(826px,337px) rotate(353deg) scaleY(.46)}
+  79%,100% {opacity:0;transform:translate(802px,341px) rotate(368deg) scaleY(.35)}
+}
+@keyframes leaf-wake {
+  0%,60% {opacity:0;transform:scale(.2)}
+  62% {opacity:.76}
+  72%,100% {opacity:0;transform:scale(2.2)}
+}
+.butterfly {animation:flight 25s ease-in-out infinite;opacity:0}
+.butterfly path:nth-child(-n+2) {animation:flutter .27s alternate infinite}
+@keyframes flutter {to {transform:scaleX(.22)}}
+@keyframes flight {
+  0%,16% {opacity:0;transform:translate(953px,355px)}
+  21% {opacity:.86;transform:translate(916px,320px) rotate(-35deg)}
+  26% {transform:translate(873px,338px) rotate(15deg)}
+  34% {transform:translate(813px,285px) rotate(-14deg)}
+  44% {transform:translate(713px,233px) rotate(9deg);opacity:.76}
+  51%,100% {transform:translate(607px,223px) scale(.4);opacity:0}
+}
+.cover-controls {position:absolute;bottom:16px;right:3%;display:flex;color:#50301b;background:#fff3d9df;border:1px solid #a8835a8a;border-radius:3px;box-shadow:0 2px 9px #38200717}
+.light-picker,.motion {position:relative;display:flex;align-items:center;justify-content:center;min-height:40px}
+.light-picker {gap:8px;padding:0 12px;font:500 12px var(--sans)}
+.light-picker select {position:absolute;inset:0;opacity:0;font:16px var(--sans);width:100%;cursor:pointer}
+.light-picker:focus-within {outline:2px solid currentColor}
+.cover-controls .icon {width:18px;height:18px}
+.cover-controls .down {width:14px}
+.motion {width:42px;border-left:1px solid #b89b7780}
+.motion[hidden],.motion.stopped path:first-child,.motion:not(.stopped) path+path {display:none}
+.hero[data-light=night] .cover-controls {background:#17273bea;color:#ffefce;border-color:#ffe1b76e}
+.hero[data-light=night] .motion:hover {color:#ffcb91}
+@media(max-width:990px) and (min-width:701px) {
+  .hero[data-light=night] .landscape:after {background:linear-gradient(90deg,#162940fa,#162940d4 42%,transparent 64%)}
+}
+@media(max-width:700px) {
+  .cover-controls {right:12px;bottom:10px}
+  .light-picker {padding:0 9px;gap:6px}
+  .light-picker,.motion {min-height:44px}
+  .motion {width:44px}
+  .hero[data-light=night] .landscape {mask-image:linear-gradient(transparent,#000 43%)}
+  .hero[data-light=evening] .actions .outline {background:#fff3dfeb}
+  .hero[data-light=night] .actions .outline {background:#172b43}
+}
+
+/* Folded linen stationery. The letter remains selectable HTML. */
+.post {display:grid;isolation:isolate;place-items:center;width:100%;perspective:1100px;padding:18px 0}
+.post>* {grid-area:1/1}
+.envelope {width:min(100%,440px);display:grid;justify-items:center;gap:16px;color:var(--wine)}
+.envelope-art {
+  display:block;width:96%;aspect-ratio:1.68;position:relative;transform:rotate(2deg);
+  background:linear-gradient(#70472180,#e3bd8c99),url(assets/paper.webp);
+  box-shadow:1px 2px 3px #44240a52,2px 16px 25px -9px #4526086b;
+  transition:transform .45s;perspective:900px;
+}
+.sides,.sides:after,.flap,.tucked {position:absolute;inset:0}
+.sides {background:linear-gradient(104deg,#f5dcb2b8,#dcc09096),url(assets/paper.webp);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.sides:after {content:'';background:linear-gradient(165deg,#c29759ad,#fff3cfad),url(assets/paper.webp);clip-path:polygon(0 100%,50% 39%,100% 100%)}
+.tucked {inset:5% 6% 0;background:var(--grain);font:italic 500 27px var(--serif);padding:5%;color:var(--wine)}
+.flap {clip-path:polygon(0 0,100% 0,52% 60%,48% 60%);background:linear-gradient(172deg,#fff3d5d9,#d5ae72bf),url(assets/paper.webp);transform-origin:50% 0}
+.wax {
+  position:absolute;top:54%;left:50%;width:17%;aspect-ratio:1;translate:-50% -50%;
+  border-radius:48% 45% 49% 44%;transform:rotate(-10deg);display:grid;place-items:center;
+  background:radial-gradient(farthest-side,#8b2317 63%,#5f1e10 70%,#af4730 78%,#74200f 93%);
+  box-shadow:inset 2px 3px 3px #ef9b7399,inset -2px -3px 3px #370c01a8,2px 4px 5px #48100877;
+}
+.wax img {width:60%;filter:brightness(0) invert(1) sepia(.9);opacity:.77}
+.address {position:absolute;left:0;right:0;bottom:9%;font:400 clamp(14px,1.25vw,19px) 'Playwrite VN',cursive;color:#693d27}
+.envelope:is(:hover,:focus-visible) .envelope-art {transform:rotate(.3deg) translateY(-5px)}
+.post-label {display:flex;align-items:center;min-height:44px;gap:10px;font:500 16px var(--sans)}
+.post-label .icon {width:19px}
+.delivered .envelope {visibility:hidden;pointer-events:none;animation:post-fade .74s both}
+.delivered .wax {animation:post-break .28s both}
+.delivered .flap {animation:post-open .48s .08s both}
+.delivered .tucked {animation:post-rise .45s .24s both}
+.letter-text {position:relative;background:var(--grain);padding:clamp(22px,3vw,45px);border:1px solid #be98624d;box-shadow:0 8px 21px #4725061f;animation:post-read .56s .34s both}
+.letter-text:before {content:"";position:absolute;inset:6px;border:1px solid #ac7c4e47;pointer-events:none}
+.letter-text h2 {outline:none}
+.refold {position:absolute;right:14px;top:12px;font-size:13px;min-height:42px;padding-inline:6px}
+.refold .icon {width:15px}
+@keyframes post-fade {0%,62% {visibility:visible}100% {opacity:0;transform:translateY(54px)}}
+@keyframes post-break {to {opacity:0;transform:rotate(16deg) scale(1.22)}}
+@keyframes post-open {to {transform:rotateX(157deg)}}
+@keyframes post-rise {to {transform:translateY(-38%)}}
+@keyframes post-read {from {opacity:0;transform:translateY(25%) rotateX(-16deg) scale(.88)}}
+@media(max-width:850px) {
+  .letter-text {padding-top:42px}
+  .refold {top:4px}
+}
+@media(max-width:700px) {
+  .post {padding:8px 0 0}
+  .envelope {gap:10px;width:min(90%,350px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .butterfly,.river-leaf,.leaf-ring {display:none}
+}
+html[data-still],html[data-still] *,html[data-still] *::before,html[data-still] *::after,html[data-still] dialog::backdrop {
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
+html[data-still] :is(.swallows,.ripples,.grain-screen) {display:none}
+html[data-still] .skyscape {transform:none}
