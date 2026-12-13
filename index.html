@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eeda">
+  <title>Miền văn — Diện mạo văn xuôi đương đại Việt Nam</title>
+  <meta name="description" content="Tạp chí văn học Miền văn, số 01. Cùng đọc về văn xuôi Việt Nam sau 1975 qua những tác phẩm, thước phim và chân dung nhà văn.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/river.webp">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="quotes.css">
+  <link rel="stylesheet" href="closing.css">
+  <link rel="stylesheet" href="sound.css">
+  <script src="issue.js" defer></script>
+  <script src="notes.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="sound.js" defer></script>
+  <script src="reader.js" defer></script>
+  <script src="archive.js" defer></script>
+  <script src="quotes.js" defer></script>
+  <script src="closing.js" defer></script>
+  <script src="edition.js" defer></script>
+</head>
+<body id="home">
+  <svg class="press-filters" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="old-ink" color-interpolation-filters="sRGB">
+        <feTurbulence baseFrequency=".55" numOctaves="2" type="fractalNoise" result="paper"/>
+        <feDisplacementMap in="SourceGraphic" in2="paper" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="imprint"/>
+        <feColorMatrix in="paper" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 6 0 0 -1.83" result="weather"/>
+        <feComposite in="imprint" in2="weather" operator="in"/>
+      </filter>
+      <filter id="wet-ink">
+        <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" result="pulp"/>
+        <feDisplacementMap in="SourceGraphic" in2="pulp" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="logo" href="#home"><img src="assets/mark.svg" alt="">Miền văn</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#home" class="active">Trang chủ</a>
+        <div class="menu-area">
+          <button id="sectionsToggle" aria-expanded="false" aria-controls="menu">Chuyên mục <i data-icon="down"></i></button>
+          <div id="menu" hidden></div>
+        </div>
+        <a href="#articles">Bài viết</a>
+        <button data-open="archive">Phòng tư liệu</button>
+        <button data-open="editors">Ban biên tập</button>
+      </nav>
+      <div class="utilities">
+        <button data-open="search" aria-label="Tìm kiếm" title="Tìm kiếm"><i data-icon="search"></i></button>
+        <span class="divider"></span>
+        <button data-open="saved" aria-label="Kệ sách của tôi" title="Kệ sách của tôi"><i data-icon="bookmark"></i><span>Kệ sách</span></button>
+        <button data-open="mobile" class="mobile-only" aria-label="Menu"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="landscape" aria-hidden="true">
+        <div class="skyscape">
+          <div class="sunlight"></div>
+          <div class="mist"></div><div class="grain-screen"></div>
+          <div class="swallows"><i></i><i></i><i></i></div>
+          <svg class="ripples" preserveAspectRatio="none" viewBox="0 0 1000 400" fill="none" stroke-linecap="round">
+            <g stroke="#fff3c5" stroke-width="1.5">
+              <path d="M540 323h28m10 0h14m-48 9h24m8 0h5m-30 12h57m-74 11h29m7 0h14m4 0h24m-48 15h63"/>
+              <path d="M506 317h13m15 0h23m20 0h13m-36 10h37m10 0h33m-71 11h26m-62 13h14m23 0h23m-30 13h38m-60 22h88"/>
+              <path d="M606 319h44m4 2h6m11 5h25m8 0h6m-81 13h28m30 0h36m31-10h30m-72 25h28m33-37h66m-38 8h25m-72 24h38"/>
+            </g>
+            <g stroke="#ffeccc">
+              <ellipse cx="776" cy="311.5" rx="20" ry="1.5"/>
+              <ellipse cx="776" cy="311.5" rx="24" ry="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="wrap cover">
+        <div class="edition">Tạp chí văn học <span></span> Số 01</div>
+        <h1 id="name"><span>Diện mạo văn xuôi</span><span><em>đương đại<svg aria-hidden="true" viewBox="0 0 320 19" preserveAspectRatio="none">
+          <path fill="currentColor" d="M1 13 Q50 6 156 6 L154 8 Q47 9 11 16 L3 16 Z M206 6 Q268 5 319 11 Q255 8 206 8 Z"/>
+          <path d="M24 16 Q61 10 124 10 M206 10 Q223 8 271 12" stroke="currentColor" fill="none" stroke-width=".7"/>
+        </svg></em> Việt Nam</span></h1>
+        <p>Mỗi thời đại một tiếng lòng,<br> mỗi trang văn một dáng hình đất nước.</p>
+        <div class="actions">
+          <button class="primary" data-read="0"><i data-icon="book"></i>Đọc ngay</button>
+          <button class="outline" data-open="toc"><i data-icon="list"></i>Mục lục</button>
+        </div>
+        <div class="seal" aria-hidden="true"><span>Miền</span><span>văn</span></div>
+      </div>
+    </section>
+    <div class="wrap" id="resume" hidden></div>
+    <section class="wrap chapters" id="sections">
+      <h2 class="ornate">Chuyên mục</h2>
+      <div id="chapter-grid"></div>
+    </section>
+    <section class="wrap letter reveal" id="letter">
+      <div class="bookstand">
+        <button class="open-book" aria-label="Lật bìa và mở mục lục số 01" aria-haspopup="dialog">
+          <span class="volume" aria-hidden="true">
+            <span class="book-spine"></span>
+            <span class="book-edge"></span>
+            <span class="book-page"><span>Mục lục</span>
+              <i>Tin tức văn xuôi</i><i>Nghiên cứu văn học</i><i>Văn học và điện ảnh</i><i>Chân dung nhà văn</i>
+              <i>Phòng tư liệu</i><i>Ban biên tập</i></span>
+            <span class="book-cover">
+              <span class="cover-face">
+                <span class="book-name">Miền văn</span>
+                <span class="book-no">Tạp chí văn học &nbsp; ◆ &nbsp; Số 01</span>
+                <span class="book-sub">Diện mạo văn xuôi<br><em>đương đại</em> Việt Nam</span>
+              </span>
+              <span class="inside-cover"></span>
+            </span>
+          </span>
+        </button>
+        <button class="open-label">Mở mục lục <i data-icon="right"></i></button>
+      </div>
+      <div class="letter-text">
+        <h2>Lời ngỏ</h2>
+        <p>Nhĩ nhìn sang bãi bồi bên kia sông. Mây cất tiếng gọi đò về bến cũ. Chị em Nương theo đàn vịt qua những cánh đồng không tên.</p>
+        <p>Ba cảnh đời, ba miền sông nước. Từ những cuộc đi và về ấy, mời bạn cùng <em>Miền văn</em> đọc lại những đổi thay của văn xuôi Việt Nam sau 1975.</p>
+        <button class="signature" data-open="editors">Ban biên tập Miền văn</button>
+      </div>
+    </section>
+    <section class="wrap spread" id="articles" aria-labelledby="featured">
+      <h2 class="ornate" id="featured">Bài viết nổi bật</h2>
+      <article class="film reveal">
+        <figure>
+          <button data-read="3" class="frame" aria-label="Đọc Từ trang văn đến màn ảnh"><img src="assets/doc/image5.webp" alt="Mây gặp lại cha ở bến sông" fetchpriority="low"></button>
+          <figcaption>Người trở về <span>2015 &nbsp; / &nbsp; Đạo diễn Đặng Thái Huyền</span></figcaption>
+        </figure>
+        <div class="blurb">
+          <div class="article-info"><small>Văn học và điện ảnh</small><span data-bookmark="3"></span></div>
+          <h3><button data-read="3">Từ trang văn<br><em>đến màn ảnh</em></button></h3>
+          <p>Trong truyện, Mây về đúng ngày San cưới vợ. Trên phim, đám cưới đã diễn ra khi cha nghe tiếng con gọi đò. Một thay đổi nhỏ trong cách kể làm cuộc trở về ấy khác đi thế nào?</p>
+          <button class="read-link" data-read="3" data-cta></button>
+        </div>
+      </article>
+      <article class="timeline reveal">
+        <div class="article-info"><small>Tin tức văn xuôi</small><span data-bookmark="0"></span></div>
+        <h3><button data-read="0">Những dấu mốc của văn xuôi Việt Nam sau 1975</button></h3>
+        <div class="years">
+          <button data-read="0" data-target="1975"><b>1975</b><span>Đất nước thống nhất</span></button>
+          <button data-read="0" data-target="1986"><b>1986</b><span>Đại hội VI và công cuộc Đổi mới</span></button>
+          <button data-read="0" data-target="1987"><b>1987</b><span>Nghị quyết 05 về văn học, nghệ thuật</span></button>
+          <button data-read="0" data-target="2007"><b>2007</b><span>Việt Nam gia nhập WTO</span></button>
+        </div>
+        <button class="read-link" data-read="0" data-cta></button>
+      </article>
+      <h2 class="ornate long-title">Nghiên cứu văn học</h2>
+      <div class="studies"></div>
+    </section>
+    <figure class="interlude reveal">
+      <blockquote>“Nhĩ từng đi khắp nơi nhưng không thể đặt chân đến bãi bồi ngay trước cửa nhà.”</blockquote>
+      <figcaption><button data-read="1">Từ vẻ đẹp lí tưởng đến sự thật đời thường <i data-icon="right"></i></button></figcaption>
+    </figure>
+    <section id="journey" class="wrap river-route" aria-labelledby="journey-title">
+      <small>Hành trình đọc</small>
+      <h2 id="journey-title" class="ornate long-title">Miền sông nước</h2>
+      <p>Từ bãi bồi bên sông Hồng đến đồng nước miền Tây, mỗi điểm dừng mở ra một đoạn văn.</p>
+      <div class="river-stops"></div>
+    </section>
+    <section class="wrap portraits">
+      <h2 class="ornate long-title">Chân dung nhà văn</h2>
+      <div class="duo"></div>
+    </section>
+    <section class="archive-promo reveal">
+      <div class="wrap">
+        <div>
+          <small>16 tư liệu &nbsp; ◆ &nbsp; Số 01</small>
+          <h2>Phòng tư liệu</h2>
+          <p>Lật giở những bìa sách cũ, ngắm lại chân dung nhà văn và những khuôn hình được chọn cho số này.</p>
+          <button class="read-link" data-open="archive">Xem bộ sưu tập <i data-icon="right"></i></button>
+        </div>
+        <button class="prints" data-open="archive" aria-label="Mở phòng tư liệu">
+          <img fetchpriority="low" src="assets/doc/image7.webp" alt="">
+          <img fetchpriority="low" src="assets/doc/image9.webp" alt="">
+          <img fetchpriority="low" src="assets/doc/image4.webp" alt="">
+        </button>
+      </div>
+    </section>
+    <section class="closing-page" id="closing"></section>
+  </main>
+  <footer class="colophon">
+    <div class="wrap">
+      <a class="logo" href="#home"><img src="assets/mark.svg" alt="">Miền văn</a>
+      <a href="#journey">Miền sông nước</a>
+      <button data-open="toc">Mục lục</button>
+      <button data-open="editors">Ban biên tập</button>
+      <a href="#home">Về đầu trang <i data-icon="up"></i></a>
+    </div>
+  </footer>
+  <dialog id="panels" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="toolbar"></div>
+      <div class="scroll" tabindex="0"></div>
+    </div>
+  </dialog>
+  <div role="status" class="toast"></div>
+</body>
+</html>

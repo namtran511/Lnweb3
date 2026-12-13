@@ -1,0 +1,136 @@
+/* A plate index with a paper mount around each image. */
+#mv-archive {
+  --ar-pad: clamp(22px,3vw,44px);
+  --ar-rule: #966f4852;
+  background:var(--grain); color:var(--ink); width:min(1130px,94vw); max-width:none;
+  border:0; border-radius:4px; padding:0; margin:auto;
+  max-height:92dvh; overflow:hidden; box-shadow:0 24px 120px #1a0d0452;
+  font:400 15px/1.5 var(--sans);
+}
+#mv-archive[open] {display:flex; flex-direction:column; animation:ar-appear .32s ease-out}
+#mv-archive::backdrop {background:#20170ecc; backdrop-filter:blur(4px); animation:ar-shade .2s ease-out}
+#mv-archive[data-view=grid] {height:min(900px,92dvh)}
+#mv-archive[data-view=note] {width:min(920px,92vw)}
+#mv-archive button:focus-visible {outline-offset:1px}
+#mv-archive .icon {width:20px; height:20px}
+.ar-top, .ar-step, .ar-brand, .ar-top button, .ar-filter, .ar-filter div {display:flex; align-items:center}
+.ar-top {padding:12px var(--ar-pad); border-bottom:1px solid var(--ar-rule); position:relative; flex:none; min-height:66px; gap:8px}
+.ar-brand {font:600 22px/1.2 var(--serif); gap:8px; letter-spacing:-.04em}
+.ar-brand img {width:32px}
+.ar-top h2, .ar-step {position:absolute; left:50%; transform:translateX(-50%)}
+.ar-top h2 {white-space:nowrap; font:600 30px/1.35 var(--serif); letter-spacing:-.035em; display:flex; align-items:center; gap:15px}
+.ar-top h2::before,.ar-top h2::after {content:""; width:80px; height:16px; background:url('assets/ornament.svg') center / contain no-repeat}
+.ar-top h2::after {transform:rotate(180deg)}
+.ar-top button {height:42px; min-width:42px; justify-content:center; gap:12px; font-weight:500}
+.ar-top [data-ar=close] {margin-left:auto; margin-right:-10px}
+.ar-top button:not(.ar-return) {border-radius:50%}
+.ar-top button:not(.ar-return):hover {background:#a0845724}
+.ar-step {gap:8px}
+.ar-step span {font-variant-numeric:tabular-nums; font-size:14px; min-width:58px; text-align:center}
+.ar-filter {margin:0 var(--ar-pad); padding:8px 0 0; border-bottom:1px solid var(--ar-rule); justify-content:space-between}
+.ar-filter div {gap:clamp(16px,2.5vw,38px)}
+.ar-filter button,.ar-filter select {color:var(--muted); font-size:14px; font-weight:500; padding:14px 0; position:relative}
+.ar-filter [aria-pressed=true] {color:var(--wine)}
+.ar-filter button::after {content:''; height:2px; position:absolute; bottom:-1px; left:0; right:0; background:currentColor; transform:scaleX(0); transition:transform .22s}
+.ar-filter button:is(:hover,[aria-pressed=true])::after {transform:none}
+.ar-filter span {font:italic 16px var(--serif); color:var(--muted)}
+.ar-filter select {display:none; border:0; background:transparent; color:var(--wine); font-family:var(--sans)}
+.ar-grid, .ar-detail, .ar-stage {overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#9a7a58a6 transparent}
+.ar-grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-content:start; gap:30px clamp(16px,2.3vw,32px); padding:26px var(--ar-pad) var(--ar-pad)}
+.ar-grid button {display:flex; flex-direction:column; text-align:left; gap:12px; min-width:0}
+.ar-print {width:100%; aspect-ratio:1.26; position:relative; display:grid; padding:7px; background:#fffaf0; border:1px solid #86674045; box-shadow:0 2px 5px #4a290f19; transition:box-shadow .35s,transform .35s}
+.ar-print::before,.ar-print::after {content:""; position:absolute; width:18px; height:18px; clip-path:polygon(0 0,100% 0,0 100%); background:linear-gradient(135deg,#765334,#452b1e); z-index:1}
+.ar-print::before {left:-1px; top:-1px}
+.ar-print::after {right:-1px; bottom:-1px; transform:rotate(180deg)}
+.ar-print img {width:100%; height:100%; position:absolute; inset:0; padding:7px; object-fit:cover; object-position:center 30%; filter:sepia(.34) saturate(.7); transition:filter .35s}
+.ar-print.ar-book img {background:#eae0cc; background-clip:content-box; object-fit:contain}
+.ar-label {display:flex; gap:10px; align-items:baseline; font:600 17px/1.42 var(--serif); letter-spacing:-.018em}
+.ar-label i {font:italic 400 15px var(--serif); color:var(--wine)}
+.ar-grid button:is(:hover,:focus-visible) .ar-print {transform:translateY(-4px) rotate(-.6deg); box-shadow:0 6px 12px #4a290f24}
+.ar-grid button:is(:hover,:focus-visible) img {filter:none}
+
+/* The open plate and its source. */
+.ar-detail {display:grid; grid-template-columns:54% 1fr; align-items:center; gap:var(--ar-pad); padding:var(--ar-pad)}
+.ar-enlarge {position:relative; background:#eadfc9; border:6px solid #fffaf1; box-shadow:0 0 0 1px #85684847,0 6px 18px #42170414; cursor:zoom-in; height:min(58dvh,548px); width:100%}
+.ar-enlarge img {width:100%; height:100%; object-fit:contain; display:block}
+.ar-enlarge span {position:absolute; bottom:12px; right:12px; width:40px; height:40px; display:grid; place-items:center; background:#291c13bf; color:#fff9ec; border:1px solid #ffffff45; border-radius:50%; transition:transform .2s}
+.ar-enlarge:hover span {transform:scale(1.09)}
+.ar-copy {padding-block:15px; max-width:410px}
+.ar-copy small,.ar-margin small {color:var(--wine); font:600 11px/1.6 var(--sans); letter-spacing:.13em; text-transform:uppercase}
+.ar-copy h2 {font:600 clamp(28px,3vw,42px)/1.25 var(--serif); letter-spacing:-.035em; margin:11px 0 18px}
+.ar-copy p {font:400 18px/1.74 var(--serif)}
+.ar-cite {border-top:1px solid var(--ar-rule); margin-top:22px; padding-top:16px; color:var(--muted); font:400 13px/1.65 var(--sans)}
+.ar-source {color:var(--wine); font:500 14px/1.65 var(--sans); text-underline-offset:4px}
+.ar-source:hover {text-decoration:underline}
+.ar-source .icon,#mv-archive .ar-source .icon {width:15px; height:15px; transform:rotate(-45deg); margin-top:-3px}
+body:has(#reader[open][data-theme=night]) #mv-archive[data-view=note] {
+  --ink:#efe4cf; --grain:#2f2a24; --wine:#eca588; --muted:#c0b3a1; --ar-rule:#786a58;
+}
+body:has(#reader[open][data-theme=night]) #mv-archive .ar-enlarge {background:#231f1a; border-color:#514438}
+.ar-copy button {color:var(--ink); display:flex; gap:13px; align-items:center; font:500 15px/1.4 var(--sans); padding:12px 0; margin-top:18px}
+.ar-copy button .icon {transition:transform .2s}
+.ar-copy button:hover .icon {transform:translateX(5px)}
+#mv-archive[data-view=zoom] {width:100vw; height:100dvh; max-height:100dvh; background:#211c18; color:#fff8e8; border-radius:0}
+#mv-archive[data-view=zoom] button:is(:hover,:focus-visible) {color:#e9c986}
+#mv-archive[data-view=zoom] .ar-step button {font:400 24px var(--sans)}
+#mv-archive button:disabled {opacity:.45; cursor:default}
+.ar-stage {flex:1; display:flex; position:relative}
+.ar-stage img {max-width:none; max-height:none; height:auto; margin:auto; flex:none; user-select:none}
+.ar-stage.is-zoomed img {cursor:grab}
+.ar-stage.is-zoomed img:active {cursor:grabbing}
+.ar-margin {position:fixed; top:22dvh; left:calc(50% + 380px); width:min(272px,50vw - 404px); max-height:70dvh; overflow:auto; scrollbar-width:thin; font:400 16px/1.65 var(--serif); color:var(--ink); border-top:1px solid var(--line); padding:18px 4px 12px}
+.ar-margin h3 {font:600 22px/1.4 var(--serif); letter-spacing:-.025em; margin:10px 0}
+.ar-margin p {margin:0 0 18px}
+.ar-margin a {font-size:13px}
+.ar-margin>div,.ar-detail,.ar-grid {animation:ar-appear .26s ease-out}
+@keyframes ar-appear {from {opacity:0; transform:translateY(8px)}}
+@keyframes ar-rise {from {opacity:0; transform:translateY(70px)}}
+@keyframes ar-shade {from {opacity:0}}
+@media (max-width:980px) {
+  .ar-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ar-top h2::before,.ar-top h2::after {display:none}
+  .ar-detail {grid-template-columns:1fr 1fr}
+  .ar-copy p {font-size:17px}
+}
+@media (max-width:740px) {
+  #mv-archive {--ar-pad:20px; width:100vw; height:100dvh; max-height:100dvh; border-radius:0}
+  #mv-archive[data-view=grid] {height:100dvh}
+  #mv-archive[data-view=note] {width:100vw; height:fit-content; max-height:88dvh; margin:auto 0 0; animation:ar-rise .28s ease-out; border-radius:12px 12px 0 0}
+  .ar-top {padding-block:7px; min-height:56px}
+  .ar-top h2 {font-size:24px; position:static; transform:none}
+  #mv-archive[data-view=grid] .ar-brand {display:none}
+  .ar-brand {font-size:20px}
+  .ar-top button {font-size:14px; gap:6px}
+  .ar-top .ar-step {position:static; transform:none; margin-left:auto; gap:1px}
+  .ar-step span {min-width:48px; font-size:13px}
+  .ar-step+[data-ar=close] {margin-left:4px}
+  .ar-filter {padding-top:0}
+  .ar-filter select {display:block; font-size:16px; margin-left:-4px}
+  .ar-filter div {display:none}
+  .ar-grid {grid-template-columns:repeat(2,minmax(0,1fr)); padding-top:20px; gap:22px 14px}
+  .ar-grid button {gap:9px}
+  .ar-print {aspect-ratio:1.05}
+  .ar-print img {padding:5px}
+  .ar-print::before,.ar-print::after {width:13px; height:13px}
+  .ar-label {font-size:16px; gap:6px}
+  .ar-label i {font-size:13px}
+  .ar-detail {display:block; padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  .ar-copy {max-width:none; padding:20px 0 0}
+  .ar-copy h2 {font-size:26px; margin:8px 0 12px}
+  .ar-copy p {line-height:1.62}
+  .ar-cite {margin-top:16px; padding-top:11px}
+  .ar-copy button {margin-top:6px}
+  .ar-enlarge {height:36dvh; border-width:4px}
+  [data-view=note] .ar-enlarge {height:28dvh}
+}
+@media (max-width:380px) {
+  #mv-archive {--ar-pad:15px}
+  .ar-top button {font-size:12px; min-width:36px; gap:2px}
+  .ar-label {font-size:15px}
+  .ar-top {gap:2px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #mv-archive[open],#mv-archive::backdrop,.ar-margin>div,.ar-detail,.ar-grid {animation:none}
+  #mv-archive *,#mv-archive *::after {transition:none}
+  .ar-grid button:is(:hover,:focus-visible) .ar-print {transform:none}
+}

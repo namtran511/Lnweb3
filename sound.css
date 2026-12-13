@@ -1,0 +1,40 @@
+.sound-button[aria-expanded=true],.sound-button.snd-enabled {color:var(--wine)}
+#sound-panel {
+  --snd-rule:color-mix(in srgb,var(--brown) 23%,transparent);
+  position:fixed; inset:auto; margin:0; width:min(305px,100vw - 24px); max-width:none;
+  max-height:calc(100dvh - 20px); overflow-y:auto; overscroll-behavior:contain;
+  padding:16px 22px 17px; border:1px solid var(--line); border-radius:3px;
+  background:var(--grain); color:var(--ink); box-shadow:0 12px 36px #36230f31;
+  font:400 14px/1.5 var(--sans);
+}
+#sound-panel[data-theme=night] {
+  --ink:#efe4cf; --brown:#e5c8a5; --line:#786a58; --wine:#eca588;
+  --grain:#25231f; --rust:#eca588; --paper:#25231f; color-scheme:dark;
+}
+#sound-panel[data-theme=white] {--grain:white; --paper:white}
+#sound-panel::backdrop {background:#35220f1a}
+#sound-panel[open] {animation:snd-open .22s ease-out}
+@keyframes snd-open {from {opacity:0;transform:translateY(-6px)}}
+#sound-panel .icon {width:19px;height:19px}
+.snd-heading,.snd-list label,.snd-play {display:flex;align-items:center;gap:12px}
+.snd-heading {justify-content:space-between;margin-bottom:12px}
+.snd-heading h2 {font:600 23px/1.4 var(--serif);letter-spacing:-.035em}
+.snd-heading button {display:grid;place-items:center;margin-right:-10px;height:40px;width:40px}
+.snd-play {width:100%;justify-content:center;font-weight:500;min-height:44px;padding:7px 0;border-radius:3px;background:var(--wine);color:var(--paper)}
+.snd-play:hover {background:var(--brown);color:var(--paper)}
+.snd-play:disabled {color:var(--muted);background:var(--snd-rule);font-size:12px;cursor:default}
+.snd-level {display:grid;grid-template-columns:1fr auto;margin:18px 0 4px;align-items:center;color:var(--brown);font-size:13px}
+.snd-level output {font-variant-numeric:tabular-nums;font-weight:500}
+.snd-level input {margin:0;grid-column:1/-1;width:100%;height:34px}
+#sound-panel input {cursor:pointer;accent-color:var(--wine)}
+.snd-list label {border-top:1px solid var(--snd-rule);min-height:44px;cursor:pointer}
+.snd-list .icon {color:var(--brown)}
+.snd-list input {margin:0 0 0 auto;width:17px;height:17px}
+.snd-feedback {font-size:13px;margin-top:10px;color:var(--wine)}
+@media(min-width:420px) and (max-height:430px) {
+  #sound-panel {width:366px;padding:9px 18px}
+  .snd-heading {margin-bottom:6px}
+  .snd-level {margin-top:10px}
+  .snd-list {display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .snd-list label {font-size:13px;gap:8px}
+}

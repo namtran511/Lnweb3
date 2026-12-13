@@ -1,0 +1,82 @@
+/* Trang cuối */
+.closing-page {border-top:1px solid var(--line)}
+.closing-page .wrap {max-width:1160px}
+.end-letter {padding:clamp(44px,4.8vw,74px) 0;text-align:center}
+.end-letter h2 {display:flex;align-items:center;justify-content:center;gap:clamp(16px,1.6vw,26px);color:var(--wine);font:italic 500 clamp(40px,4.25vw,66px)/1.24 var(--serif);letter-spacing:-.04em}
+.end-letter h2::before,.end-letter h2::after {content:"";width:min(18vw,140px);height:25px;background:url("assets/ornament.svg") center/contain no-repeat}
+.end-letter h2::after {transform:scaleX(-1)}
+.end-letter p {max-width:35em;margin:19px auto 0;font:400 clamp(18px,1.5vw,23px)/1.7 var(--serif);text-wrap:balance}
+.end-letter p+p {margin-top:7px;font-style:italic}
+.end-sign {display:flex;align-items:center;justify-content:center;gap:24px;margin:23px auto 0;color:var(--moss);font:400 clamp(16px,1.34vw,21px)/1.95 'Playwrite VN',cursive;text-wrap:balance}
+.end-sign .seal {position:relative;inset:auto;flex:none;animation:none;font-size:17px;opacity:.9}
+.end-columns {border-top:3px double var(--line);display:grid;grid-template-columns:1fr 1fr;padding-block:clamp(26px,2.7vw,46px)}
+.end-columns section {padding-right:clamp(24px,4vw,64px)}
+.end-columns section+section {padding:0 0 0 clamp(24px,4vw,64px);border-left:1px solid var(--line)}
+.end-columns h3 {margin-bottom:20px;font:600 clamp(22px,1.85vw,29px)/1.3 var(--serif);letter-spacing:-.03em}
+.end-names {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;font:500 clamp(15px,1.24vw,19px)/1.58 var(--serif);text-wrap:balance}
+.end-columns dl {display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin:0;font:400 clamp(14px,1.06vw,16px)/1.65 var(--sans)}
+.end-columns dt {color:var(--wine);font-weight:600}
+.end-columns dd {margin:0;text-wrap:pretty}
+.end-columns dd a,.end-bibliography a {text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.end-columns dd a {white-space:nowrap}
+.closing-page details {border-top:1px solid var(--line)}
+.closing-page summary {list-style:none;cursor:pointer;display:flex;gap:18px;align-items:center;font:500 clamp(18px,1.35vw,22px)/1.45 var(--serif);padding-block:17px}
+.closing-page summary::-webkit-details-marker {display:none}
+.closing-page summary:focus-visible {outline:2px solid var(--wine);outline-offset:2px}
+.closing-page summary span {font:400 14px/1.45 'IBM Plex Mono',monospace;margin-left:auto;color:var(--muted);white-space:nowrap}
+.closing-page summary::after {content:"";height:16px;width:16px;flex:none;background:linear-gradient(var(--wine),var(--wine)) center/100% 1.5px no-repeat,linear-gradient(var(--wine),var(--wine)) center/1.5px 100% no-repeat;transition:transform .25s}
+.closing-page details[open] summary::after {transform:rotate(180deg);background-size:100% 1.5px,0 0}
+.closing-page summary:hover,.closing-page details[open] summary {color:var(--wine)}
+.end-bibliography,.end-sources {font:400 16px/1.68 var(--serif);text-wrap:pretty;margin:0 0 24px}
+.end-bibliography section {display:grid;grid-template-columns:32% 1fr;gap:9px 5%;border-top:1px dotted var(--line);padding-block:18px}
+.end-bibliography h4 {grid-row:1/2;font:600 17px/1.55 var(--serif);color:var(--wine)}
+.end-bibliography h4 button {text-align:left}
+.end-bibliography .icon {width:17px}
+.end-bibliography p {grid-column:2;padding-left:1.1em;text-indent:-1.1em}
+.end-sources {padding:0;list-style:none;column-count:2;column-gap:6%}
+.end-sources li {break-inside:avoid;border-top:1px dotted var(--line)}
+.end-sources a {display:block;padding-block:11px}
+.end-sources a span+span {display:block;color:var(--muted);font:400 13px/1.65 var(--sans)}
+.end-sources a:hover span+span {color:var(--wine);text-decoration:underline}
+.end-editions,.end-online,.end-download {display:flex;align-items:center}
+.end-editions {justify-content:space-between;padding-block:clamp(24px,2.5vw,40px);border-top:3px double var(--line);gap:20px}
+.end-online {gap:23px;font:500 21px/1.45 var(--serif)}
+.end-online img {outline:1px solid var(--line)}
+.end-online span span {display:block;margin-top:5px;color:var(--wine);font:400 14px/1.6 'IBM Plex Mono',monospace}
+.end-online:hover span span {text-decoration:underline;text-underline-offset:4px}
+.end-download {justify-content:center;gap:11px;padding:0 24px;min-height:50px;border-radius:3px;font:500 15px/1.6 var(--sans);color:#fff7e9;background:var(--wine);box-shadow:0 3px 7px #5024181f}
+.end-download:hover {background:#692c20;color:#fff7e9;transform:translateY(-2px)}
+.end-download .icon {width:20px}
+@media(max-width:950px) {
+  .end-columns {display:block}
+  .end-columns section {padding-right:0}
+  .end-columns section+section {border-left:none;border-top:1px solid var(--line);padding:24px 0 0;margin-top:24px}
+  .end-columns h3 {margin-bottom:16px}
+  .end-names {font-size:17px}
+  .end-online {gap:16px}
+  .end-online img {width:82px;height:82px}
+  .end-online span span {font-size:13px}
+}
+@media(max-width:700px) {
+  .end-letter {padding-block:35px}
+  .end-letter p {font-size:17px;line-height:1.68;text-wrap:pretty}
+  .end-letter p+p {margin-top:10px;text-wrap:balance}
+  .end-sign {gap:10px;max-width:350px;margin-top:17px;font-size:15px}
+  .end-sign .seal {font-size:14px}
+  .end-names {font-size:clamp(14px,3.9vw,17px);gap:9px 10px}
+  .end-columns dl {gap:10px 14px}
+  .closing-page summary {font-size:17px;gap:11px;padding-block:15px}
+  .closing-page summary span {font-size:12px}
+  .end-bibliography section {display:block}
+  .end-bibliography p {margin-top:9px}
+  .end-sources {column-count:1}
+  .end-editions {flex-direction:column;align-items:stretch}
+  .end-online {font-size:18px;gap:14px}
+  .end-online span span {font-size:clamp(10.5px,3vw,13px)}
+}
+@media(max-width:375px) {
+  .end-names {grid-template-columns:1fr 1.1fr;gap:8px 6px;letter-spacing:-.01em}
+  .end-columns dl {display:block}
+  .end-columns dt {margin:12px 0 2px}
+  .closing-page summary {font-size:16px;gap:8px}
+}
