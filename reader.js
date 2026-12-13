@@ -108,12 +108,16 @@
     </div>
     <div class="rd-body">${a.body}</div>
     <div class="rd-flower" aria-hidden="true">❦</div>
-    <div class="rd-turn">${prev}<button data-rd="contents">Mục lục số</button>${next}</div>
+    <div class="rd-turn">${prev}<button data-rd="contents">Xem cả 6 bài</button>${next}</div>
     <span class="rd-gesture">${gesture}</span>`
     const source = [...find('.rd-body').children]
     source.forEach((block,index) => { block.dataset.src = index })
     const figure = find(`figure[data-photo="${leadPhoto}"]`)
     const container = figure.parentElement
+    if (id === 3) {
+      figure.querySelector('figcaption').insertAdjacentHTML('beforeend',
+        '<span class="film-credit">Ảnh phim <em>Người trở về</em> (2015)</span>')
+    }
     find('.rd-intro').append(figure)
     if (!container.childElementCount) {
       figure.dataset.src = container.dataset.src
@@ -127,7 +131,6 @@
       img.replaceWith(button)
       button.append(img)
     }
-    find('.rd-body > p').classList.add('rd-dropcap')
     const yearTags = {2:'1975',3:'1986',5:'1987',7:'2007'}
     anchors = [{el: find('.rd-intro'), name:'Đầu bài'}]
     for (const [index,name] of Object.entries(outlines[id])) {
@@ -155,7 +158,7 @@
       if (!source[index]?.textContent.includes(quote)) continue
       source[index].insertAdjacentHTML('beforebegin',`<blockquote aria-hidden="true">“${quote}”${attribution?`<cite>${attribution}</cite>`:''}</blockquote>`)
     }
-    find('#rd-outline').innerHTML = `<button data-rd="contents">${icon('book')} Mục lục số</button><div class="rd-kicker">Trong bài</div>${anchors.map(({name},i) => `<button data-jump="${i}">${name}</button>`).join('')}`
+    find('#rd-outline').innerHTML = `<button data-rd="contents">${icon('book')} Xem cả 6 bài</button><div class="rd-kicker">Trong bài</div>${anchors.map(({name},i) => `<button data-jump="${i}">${name}</button>`).join('')}`
     window.decorateStory?.(id,paper,source)
     decorateReading(id,paper,showTips)
     blocks = [find('.rd-intro'), ...find('.rd-body').children]

@@ -210,11 +210,11 @@
   const message = panel.querySelector('.snd-feedback')
   const active = () => Boolean(mix && volume)
   const label = () => active() ? 'Âm thanh đang bật' : 'Âm thanh đang tắt'
-  window.soundButton = (withLabel=false) => `<button class="sound-button${active()?' snd-enabled':''}" type="button" data-sound-toggle title="${label()}" aria-label="${label()}" aria-haspopup="dialog" aria-controls="sound-panel" aria-expanded="false">${glyph(active()?'on':'muted')}${withLabel?'<span>'+label()+'</span>':''}</button>`
+  window.soundButton = (withLabel=false) => `<button class="sound-button${active()?' snd-enabled':''}" type="button" data-sound-toggle title="${label()}" aria-label="${label()}" aria-haspopup="dialog" aria-controls="sound-panel" aria-expanded="false">${glyph(active()?'on':'muted')}${withLabel?'<span>'+label()+'</span>':'<span class="compact-label">Âm thanh</span>'}</button>`
   function refresh() {
     document.querySelectorAll('[data-sound-toggle]').forEach(button => {
       button.querySelector('svg').outerHTML = glyph(active()?'on':'muted')
-      const text = button.querySelector('span')
+      const text = button.querySelector('span:not(.compact-label)')
       if (text) text.textContent = label()
       button.title = label()
       button.setAttribute('aria-label',label())

@@ -67,8 +67,27 @@ function rows(indexes) {
       <span class="meta">${progressText(i)}</span></span>${icon('right')}</button>`
   }).join('')
 }
-function contents() {
+function contentsByTime() {
+  const order = [...ids].sort((a,b) => articles[a].minutes - articles[b].minutes)
+  const longest = Math.max(...articles.map(a => a.minutes))
+  return order.map(i => {
+    const a = articles[i]
+    return `<button class="toc-story" data-read="${i}">
+      <span class="index">${pad(i)}</span>
+      <span class="toc-name">${a.title}</span>
+      <span class="toc-time">${a.minutes} phút</span>
+      <span class="toc-track" aria-hidden="true"><span style="width:${100*a.minutes/longest}%"></span></span>
+    </button>`
+  }).join('')
+}
+function contents(byTime) {
+  if (byTime) return contentsByTime()
   return sections.map((name,s) => `<h3 class="group">${name}</h3>${rows(inSection(s))}`).join('')
+}
+function renderContents() {
+  const list = $('#toc-list')
+  list.innerHTML = contents(view.byTime)
+  if (isReading()) list.querySelector(`[data-read="${currentStory}"]`)?.setAttribute('aria-current','page')
 }
 function progress(i) {
   return Math.round((storage.get('progress-'+i, null)?.fraction || 0) * 100)
@@ -146,7 +165,11 @@ function openView(type, id, restore) {
       break
     case 'toc':
       title = 'Mục lục'
-      body = contents()
+      view.byTime = restore?.byTime ?? false
+      body = `<div class="toc-order" role="group" aria-label="Sắp xếp mục lục">
+        <button data-order="section" aria-pressed="${!view.byTime}">Chuyên mục</button>
+        <button data-order="time" aria-pressed="${view.byTime}">Thời gian đọc</button>
+      </div><div id="toc-list"></div>`
       break
     case 'section':
       title = sections[id]
@@ -158,7 +181,7 @@ function openView(type, id, restore) {
         <div class="people">${editors.map((name,i)=>`<div><span class="index">${pad(i)}</span>${name}</div>`).join('')}</div>
         <p class="credits">Ảnh tư liệu từ bản thảo của nhóm. Tranh bìa, tranh chuyên mục và bộ ký họa được tạo bằng AI. Sơ đồ dùng đường bờ biển từ Natural Earth. Chữ Lora, Be Vietnam Pro, Playwrite VN và IBM Plex Mono.</p>
         <div class="all-credits"><button class="read-link" data-open="archive">Phòng tư liệu ${icon('right')}</button>
-          <a class="read-link" href="#closing">Trang cuối và bản PDF ${icon('right')}</a></div>`
+          <a class="read-link" href="#closing">Tải bản PDF ${icon('right')}</a></div>`
       break
     case 'saved':
       title = 'Kệ sách của tôi'
@@ -166,18 +189,18 @@ function openView(type, id, restore) {
       break
     case 'mobile':
       title = 'Miền văn'
-      body = '<div class="links"><a href="#home">Trang chủ</a><a href="#sections">Chuyên mục</a><a href="#letter">Lời ngỏ</a><a href="#articles">Bài viết</a><a href="#journey">Miền sông nước</a><button data-open="map">Bản đồ văn chương</button><button data-open="toc">Mục lục</button><button data-open="archive">Phòng tư liệu</button><a href="#closing">Trang cuối và bản PDF</a><button data-open="editors">Ban biên tập</button></div>'
+      body = '<div class="links"><a href="#home">Trang chủ</a><a href="#sections">Chuyên mục</a><a href="#letter">Lời ngỏ</a><a href="#articles">Bài viết</a><a href="#journey">Miền sông nước</a><button data-open="map">Bản đồ văn chương</button><button data-open="toc">Mục lục</button><button data-open="archive">Phòng tư liệu</button><a href="assets/mien-van-so-01.pdf" download>Tải bản PDF</a><button data-open="editors">Ban biên tập</button></div>'
       break
     default: return
   }
   modal.dataset.view = type
   bar.innerHTML = (previous.length ? `<button data-back aria-label="Quay lại">${icon('left')}</button>` : '') +
     `<span class="toolbar-title">Miền văn <b>✦</b> Số 01</span><button data-close aria-label="Đóng">${icon('close')}</button>`
-  scrollArea.innerHTML = `<div class="sheet"><h2 id="dialog-title">${title}</h2>${body}</div>`
-  if (type === 'toc' && isReading()) {
-    const current = scrollArea.querySelector(`[data-read="${currentStory}"]`)
-    current?.setAttribute('aria-current','page')
-  }
+  const heading = `<h2 id="dialog-title">${title}</h2>`
+  const top = type === 'toc' ? `<div class="toc-top">${heading}
+    <a href="assets/mien-van-so-01.pdf" download>Tải bản PDF ${icon('down')}</a></div>` : heading
+  scrollArea.innerHTML = `<div class="sheet">${top}${body}</div>`
+  if (type === 'toc') renderContents()
   if (!modal.open) modal.showModal()
   if (type === 'search') {
     $('#query').value = restore?.query ?? ''
@@ -232,6 +255,12 @@ document.addEventListener('click', event => {
   if (!el) return
   const d = el.dataset
   if ('save' in d) return toggleSaved(+d.save)
+  if ('order' in d) {
+    view.byTime = d.order === 'time'
+    modal.querySelectorAll('[data-order]').forEach(button => button.setAttribute('aria-pressed',button === el))
+    renderContents()
+    return
+  }
   if ('shelf' in d) {
     view.shelf = d.shelf
     refreshShelf()

@@ -136,7 +136,7 @@
 #reader .rd-report [data-photo-id] {max-width:540px}
 #reader .rd-body {font:400 var(--rd-size)/1.82 var(--serif);overflow-wrap:anywhere}
 #reader .rd-body p {margin:0 0 1.12em;text-wrap:pretty}
-#reader .rd-body .rd-dropcap:first-letter {float:left;font:500 3.75em/.88 var(--serif);color:var(--rd-wine);margin:.04em .11em .02em 0}
+#reader .rd-body > p {text-align:justify;text-align-last:start;text-indent:1.5em;margin-bottom:.75em}
 #reader .rd-body h3 {font:600 1.52em/1.33 var(--serif);letter-spacing:-.035em;margin:1.8em 0 .7em;text-wrap:balance}
 #reader .rd-body h3:first-child {margin-top:0}
 #reader .rd-body h4 {font:600 1.22em/1.5 var(--serif);letter-spacing:-.012em;margin:1.5em 0 .85em;color:var(--brown);text-wrap:pretty}
@@ -239,7 +239,7 @@
   #reader .rd-duration {margin-top:16px;font-size:12px}
   #reader :is(.rd-film,.rd-report) figure {margin-top:24px}
   #reader .rd-body {line-height:1.7}
-  #reader .rd-body p {text-align:left;margin-bottom:1.25em}
+  #reader .rd-body > p {text-indent:1.2em}
   #reader .rd-body h3 {font-size:1.33em}
   #reader .rd-body h4 {font-size:1.17em}
   #reader .figures {gap:12px;margin:32px 0}
@@ -276,3 +276,5 @@
 @media(prefers-reduced-motion:reduce) {
   #reader *,#reader ::before,#reader ::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+#reader .film-credit {display:block;margin-top:5px;font:500 13px/1.5 var(--sans)}

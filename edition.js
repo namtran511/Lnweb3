@@ -140,6 +140,7 @@ const handPrints = [
 ]
 const routePlates = [0,1,4,5]
 function engraving(n) {
+  if (n === 1) return `<span class="etch sea-plate" role="img" aria-label="${handPrints[n].alt}"></span>`
   // White margins between vignettes vary slightly on the original engraved sheet.
   const [first,last]=[[0,332],[341,647],[650,954],[963,1254]][Math.floor(n/2)]
   const style = `--px:${n%2*100}%;--py:${first/(1254-last+first)*100}%;--sy:${1254/(last-first)*100}%;--ph:${last-first}`

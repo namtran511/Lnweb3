@@ -40,6 +40,7 @@
 .river-route p {font:italic 18px/1.65 var(--serif);color:var(--brown);text-wrap:balance}
 .river-stops {display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px}
 .river-stop {display:flex;align-items:center;flex-direction:column;gap:9px}
+.etch.sea-plate {aspect-ratio:1.9;background:url('assets/section-1.webp') center/cover no-repeat}
 .river-stop .etch {width:94%;aspect-ratio:1.9;transition:transform .65s,filter .65s}
 .river-stop:hover .etch {transform:translateY(-5px);filter:contrast(1.12)}
 .station {display:flex;align-items:center;gap:14px;width:100%;margin:10px auto 5px}

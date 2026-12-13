@@ -27,7 +27,7 @@ const previews = [
 ]
 function readingGuide() {
   return `<dl class="reader-guide">
-    <dt>${icon('list')} Mục lục</dt><dd>Chọn tên một phần để đến ngay đoạn muốn đọc. Chọn “Mục lục số” để xem cả sáu bài.</dd>
+    <dt>${icon('list')} Mục lục</dt><dd>Chọn tên một phần để đến ngay đoạn muốn đọc. Chọn “Xem cả 6 bài” để mở mục lục tạp chí.</dd>
     <dt><b>Aa</b> Cỡ chữ</dt><dd>Nhấn A+ để phóng to hoặc A− để thu nhỏ. Bạn có thể đổi màu giấy ngay bên dưới.</dd>
     <dt>${icon('bookmark')} Lưu bài</dt><dd>Nhấn “Lưu bài” để thêm vào Kệ sách. Khi mở lại trên trình duyệt này, bạn có thể đọc tiếp từ chỗ đã dừng.</dd>
     <dt>${icon('pen')} Lưu một câu</dt><dd>Nhấn giữ đoạn văn trên điện thoại hoặc bôi đen câu bạn thích trên máy tính. Chọn “Lưu đoạn” hay “Tải ảnh”.</dd>
