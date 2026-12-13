@@ -1,36 +1,69 @@
 # Miền văn · Số 01
 
-**Diện mạo văn xuôi đương đại Việt Nam**
+**Diện mạo văn xuôi đương đại Việt Nam**<br>
+Tạp chí văn học điện tử · 4 chuyên mục · 6 bài viết
 
-[Đọc tạp chí trên GitHub Pages](https://namtran511.github.io/Lnweb3/) · [Tải bản PDF 73 trang](https://namtran511.github.io/Lnweb3/assets/mien-van-so-01.pdf)
+[Đọc tạp chí](https://nhom3lt01k64.pages.dev/) · [Đến thư ngỏ](https://nhom3lt01k64.pages.dev/#letter) · [Tải bản PDF 73 trang](https://nhom3lt01k64.pages.dev/assets/mien-van-so-01.pdf)
 
-Sáu bài viết trong số đầu tiên cùng tìm hiểu những thay đổi của văn xuôi Việt Nam sau năm 1975. Từ bãi bồi trong *Bến quê* đến bến đò nơi Mây gặp lại cha trong *Người trở về*, bạn có thể theo một hình ảnh qua nhiều tác phẩm hoặc chọn từng bài trong mục lục.
+[![Tranh bìa Miền văn, con thuyền trên dòng sông](assets/river.webp)](https://nhom3lt01k64.pages.dev/)
+
+> Văn chương là dòng sông chở nặng phù sa của ký ức và cuộc đời. Qua bao khúc quanh lịch sử, dòng sông ấy vẫn không ngừng vận động, bồi đắp những cách nhìn mới về con người.
+>
+> Mời bạn cùng *Miền văn* lắng nghe nhịp chảy của văn xuôi Việt Nam đương đại.
+>
+> — Ban biên tập Miền văn, *Lời ngỏ*
 
 ## Mục lục
 
-| Bài viết | Thời gian đọc |
-| --- | ---: |
-| [Những dấu mốc của văn xuôi Việt Nam sau 1975](https://namtran511.github.io/Lnweb3/#bai/1) | 5 phút |
-| [Từ vẻ đẹp lí tưởng đến sự thật đời thường](https://namtran511.github.io/Lnweb3/#bai/2) | 28 phút |
-| [Cách tân nghệ thuật trong truyện ngắn Nguyễn Huy Thiệp sau 1975](https://namtran511.github.io/Lnweb3/#bai/3) | 29 phút |
-| [Từ trang văn đến màn ảnh](https://namtran511.github.io/Lnweb3/#bai/4) | 11 phút |
-| [Nguyễn Ngọc Tư – Người viết những phận đời nhỏ bé](https://namtran511.github.io/Lnweb3/#bai/5) | 9 phút |
-| [Phạm Thị Hoài – Dấu ấn trong văn xuôi Việt Nam đương đại](https://namtran511.github.io/Lnweb3/#bai/6) | 7 phút |
+Chọn nhan đề để mở thẳng bài viết. Trên bìa tạp chí, chọn **Mục lục → Thời gian đọc** để xếp bài từ ngắn đến dài.
 
-## Cách đọc và tìm tư liệu
+| Số | Bài viết | Đọc khoảng |
+| :-- | :-- | --: |
+| 01 | [Những dấu mốc của văn xuôi Việt Nam sau 1975](https://nhom3lt01k64.pages.dev/#bai/1) | 5 phút |
+| 02 | [Từ vẻ đẹp lí tưởng đến sự thật đời thường](https://nhom3lt01k64.pages.dev/#bai/2) | 28 phút |
+| 03 | [Cách tân nghệ thuật trong truyện ngắn Nguyễn Huy Thiệp sau 1975](https://nhom3lt01k64.pages.dev/#bai/3) | 29 phút |
+| 04 | [Từ trang văn đến màn ảnh](https://nhom3lt01k64.pages.dev/#bai/4) | 11 phút |
+| 05 | [Nguyễn Ngọc Tư – Người viết những phận đời nhỏ bé](https://nhom3lt01k64.pages.dev/#bai/5) | 9 phút |
+| 06 | [Phạm Thị Hoài – Dấu ấn trong văn xuôi Việt Nam đương đại](https://nhom3lt01k64.pages.dev/#bai/6) | 7 phút |
 
-- Chọn **Mục lục** trên bìa để tìm bài. Mở **Đọc nhanh** ở đầu mỗi bài để xem tóm tắt và đi thẳng đến đoạn phân tích.
-- Nhấn kính lúp để tìm theo tác phẩm hoặc tên nhà văn. Bạn có thể gõ `chiec thuyen ngoai xa` không dấu.
-- Chọn **Cỡ chữ** để phóng to chữ hoặc đổi màu giấy. Trên điện thoại, thanh công cụ luôn hiện khi cuộn. Vào **Thêm → Hướng dẫn đọc** để xem lại hướng dẫn.
-- Chọn **Lưu bài** để đưa bài vào **Kệ sách**. Bôi đen một câu trên máy tính hoặc nhấn giữ đoạn văn trên điện thoại để lưu trích dẫn hay tải ảnh.
-- Chọn **Bản đồ văn chương** để tìm bài theo địa danh. **Phòng tư liệu** có 16 hình ảnh kèm chú thích và liên kết nguồn. Bài viết về điện ảnh sử dụng ảnh tĩnh.
-- Bìa đổi ánh sáng theo giờ trên thiết bị. Bạn có thể chọn cảnh khác hoặc tạm dừng hiệu ứng ở góc dưới bên phải. Âm thanh chỉ phát khi bạn bật.
+## Gợi ý cho giờ Văn
 
-Kệ sách, trích dẫn, vị trí đọc và tùy chọn hiển thị được lưu trong trình duyệt bằng `localStorage`. Dữ liệu này không đồng bộ giữa các thiết bị. Xóa dữ liệu trang web sẽ xóa các mục đã lưu.
+- **Đọc gần một chi tiết.** Mở [bài 02](https://nhom3lt01k64.pages.dev/#bai/2), chọn **Đọc nhanh → Chiếc thuyền ngoài xa**. Khi chiếc thuyền đến gần bờ, Phùng nhìn thấy điều gì mà bức ảnh đẹp lúc bình minh không ghi lại được?
+- **So sánh truyện và phim.** Trong [bài 04](https://nhom3lt01k64.pages.dev/#bai/4), chuyển giữa **Trang văn** và **Màn ảnh**. Vì sao phim *Người trở về* cho khán giả dự đám cưới của San trước khi nghe Mây gọi đò? Bài có ảnh tĩnh và phần đối chiếu với truyện *Người ở bến sông Châu*.
+- **Đọc theo hình ảnh dòng sông.** Từ [Miền sông nước](https://nhom3lt01k64.pages.dev/#journey), lần theo bãi bồi, mặt biển, bến đò và cánh đồng. Mở **Bản đồ văn chương** để tìm bài theo địa danh.
 
-## Chạy trên máy cá nhân
+## Công cụ đọc
 
-Đây là trang web tĩnh dùng HTML, CSS và JavaScript. Với Git và Python 3, chạy các lệnh sau trong terminal.
+| Bạn muốn làm gì? | Thao tác |
+| :-- | :-- |
+| Tìm tác phẩm | Chọn kính lúp trên trang chủ. Có thể gõ không dấu, chẳng hạn `chiec thuyen ngoai xa`. |
+| Đọc một đoạn cụ thể | Trong bài, chọn **Mục lục** rồi chọn đề mục. **Xem cả 6 bài** đưa bạn về mục lục toàn số. |
+| Chỉnh chữ và nền | Chọn **Cỡ chữ** để tăng giảm cỡ chữ hoặc đổi màu giấy. |
+| Đọc tiếp lần sau | Chọn **Lưu bài**. Mở **Kệ sách** trên trang chủ để xem bài đã lưu, đang đọc hoặc đã đọc. |
+| Giữ một câu văn | Bôi đen đoạn văn hoặc nhấn giữ trên điện thoại, rồi chọn lưu trích dẫn hoặc tải ảnh. |
+| Tra cứu nguồn ảnh | Mở **Phòng tư liệu** để xem 16 hình ảnh, chú thích và đường dẫn nguồn. |
+| Đọc ngoại tuyến | Chọn **Tải bản PDF** trong mục lục hoặc ở trang cuối. |
+
+**Bài đã lưu nằm ở đâu?** Trình duyệt lưu kệ sách, trích dẫn, vị trí đọc và tùy chọn hiển thị trên thiết bị bằng `localStorage`. Hãy dùng lại cùng trình duyệt và địa chỉ web. Nếu chuyển giữa Cloudflare Pages và GitHub Pages, bạn sẽ thấy hai kệ sách riêng. Xóa dữ liệu trang web cũng xóa các mục đã lưu.
+
+**Khi chia sẻ**, hãy dùng [nhom3lt01k64.pages.dev](https://nhom3lt01k64.pages.dev/). Bản PDF được biên tập riêng, còn in địa chỉ cũ ở trang 73 và có thể khác bản web.
+
+## Ban biên tập và tư liệu
+
+**Thiết kế web** · Võ Thị Lê Na
+
+**Ban biên tập** · Võ Thị Lê Na, Đinh Thị Ngọc, Lê Thị Thanh Ngân, Nguyễn Thị Thúy Ngân, Vi Yến Ngọc, Phan Trịnh Hà My, Nguyễn Đặng Trà My, Phan Thị Nga, Nguyễn Bảo Ngọc và Đậu Thị Bảo Ngọc.
+
+Bản thảo và ảnh tư liệu do ban biên tập cung cấp. Tranh bìa, tranh chuyên mục và bộ ký họa được tạo bằng AI. Bản đồ sử dụng dữ liệu đường bờ biển của [Natural Earth](https://www.naturalearthdata.com/). Xem [chú thích và nguồn ảnh](notes.js), [giấy phép phông chữ](assets/fonts/) và [tài liệu tham khảo](https://nhom3lt01k64.pages.dev/#closing).
+
+---
+
+## Dành cho người biên tập và phát triển
+
+<details>
+<summary><strong>Chạy thử trên máy cá nhân</strong></summary>
+
+Website dùng HTML, CSS và JavaScript thuần. Chỉ cần Git và Python 3 để chạy thử theo cách dưới đây.
 
 ```sh
 git clone https://github.com/namtran511/Lnweb3.git
@@ -38,26 +71,40 @@ cd Lnweb3
 python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-Mở [http://127.0.0.1:3000/](http://127.0.0.1:3000/). Nhấn **Ctrl+C** để dừng máy chủ. Không cần cài thư viện JavaScript hoặc chạy bước biên dịch.
+Mở [trang chủ trên máy](http://127.0.0.1:3000/) hoặc [bài 02](http://127.0.0.1:3000/#bai/2). Nhấn **Ctrl+C** trong cửa sổ dòng lệnh để dừng máy chủ.
 
-## Biên tập và bảo trì
+</details>
 
-| Tệp | Nội dung |
-| --- | --- |
-| `index.html`, `style.css`, `app.js` | Trang chủ, điều hướng, hộp thoại và trạng thái đọc |
-| `issue.js`, `notes.js` | Bản thảo, ban biên tập, chú thích ảnh và nguồn tư liệu |
-| `cover.js`, `journeys.js` | Cảnh trên bìa, thư ngỏ và bản đồ |
-| `reader.js`, `reading.js`, `edition.js` | Trình đọc, tóm tắt, ký họa, tìm kiếm và kệ sách |
-| `archive.js`, `quotes.js`, `sound.js` | Phòng tư liệu, trích dẫn và âm thanh |
-| `closing.js`, `assets/` | Trang cuối, hình ảnh, phông chữ và PDF |
+<details>
+<summary><strong>Chọn đúng tệp để chỉnh sửa</strong></summary>
 
-Các mô-đun giao diện có tệp CSS cùng tên. Khi thêm hoặc di chuyển đoạn văn trong `issue.js`, hãy kiểm tra lại các chỉ mục đoạn trong mục lục, tóm tắt, trích dẫn và ký họa. Giữ thứ tự bài để các liên kết đã chia sẻ và vị trí đọc đã lưu tiếp tục trỏ đúng bài.
+| Nội dung | Tệp |
+| :-- | :-- |
+| Lời ngỏ, bố cục trang chủ và hiệu ứng bìa | [index.html](index.html), [style.css](style.css), [cover.js](cover.js) |
+| Tên bài, thời gian đọc, bản thảo và ban biên tập | [issue.js](issue.js) |
+| Mục lục, tìm kiếm, kệ sách và ký họa | [app.js](app.js), [edition.js](edition.js) |
+| Trình đọc, căn lề, thụt đầu dòng và tóm tắt | [reader.js](reader.js), [reader.css](reader.css), [reading.js](reading.js) |
+| Phòng tư liệu, chú thích và bản đồ | [archive.js](archive.js), [notes.js](notes.js), [journeys.js](journeys.js) |
+| Trích dẫn và âm thanh | [quotes.js](quotes.js), [sound.js](sound.js) |
+| Trang cuối, tài liệu tham khảo và PDF | [closing.js](closing.js), [assets/mien-van-so-01.pdf](assets/mien-van-so-01.pdf) |
 
-GitHub Pages có thể phục vụ trực tiếp thư mục gốc của nhánh `main`. Sau khi cập nhật, thử mở liên kết trực tiếp đến một bài, lưu bài, tải lại trang và kiểm tra bản PDF trên cả điện thoại lẫn máy tính.
+Giữ thứ tự bài trong `issue.js` để các liên kết đã chia sẻ và vị trí đã lưu tiếp tục trỏ đúng bài. Sau khi thêm, xóa hoặc chuyển đoạn, kiểm tra lại các điểm đến trong mục lục bài, phần **Đọc nhanh**, trích dẫn và ký họa.
 
-> **Lưu ý khi chia sẻ**
-> Đường dẫn ở cuối bản PDF hiện trỏ đến `https://namtran511.github.io/lnweb/`. Để mở đúng phiên bản trong kho này, dùng [đường dẫn Lnweb3](https://namtran511.github.io/Lnweb3/).
+Tranh *Chiếc thuyền ngoài xa* dùng chung [section-1.webp](assets/section-1.webp) ở bìa chuyên mục và phần ký họa. Ảnh bìa tập truyện trong **Phòng tư liệu** là [một tệp riêng](assets/doc/image8.webp).
 
-## Nguồn tư liệu
+</details>
 
-Ban biên tập Miền văn cung cấp bản thảo và ảnh tư liệu. Tranh bìa, tranh chuyên mục và bộ ký họa được tạo bằng AI. Sơ đồ văn chương sử dụng dữ liệu đường bờ biển từ [Natural Earth](https://www.naturalearthdata.com/). Giấy phép các phông chữ nằm trong [assets/fonts](assets/fonts/).
+<details>
+<summary><strong>Xuất bản và kiểm tra sau khi cập nhật</strong></summary>
+
+Mỗi lần đẩy lên nhánh `main`, [GitHub Actions](https://github.com/namtran511/Lnweb3/actions/workflows/cloudflare-pages.yml) tự triển khai lên [Cloudflare Pages](https://nhom3lt01k64.pages.dev/). [GitHub Pages](https://namtran511.github.io/Lnweb3/) cũng phục vụ tạp chí từ nhánh này.
+
+1. Kiểm tra trên điện thoại và máy tính. Thử mở bài từ cả hai chế độ mục lục, lưu bài, tải lại trang và tải PDF.
+2. Sau khi đẩy lên `main`, mở **Actions → Cloudflare Pages** và đối chiếu mã commit với lần chạy mới nhất.
+3. Khi triển khai thành công, mở lại trang chính và kiểm tra trực tiếp nội dung vừa sửa.
+
+[Quy trình triển khai](.github/workflows/cloudflare-pages.yml) đóng gói `index.html`, các tệp CSS, JavaScript và thư mục `assets/`. README không nằm trong gói này. Nếu thêm loại tệp mới ngoài `assets/`, hãy kiểm tra lại lệnh `git archive`.
+
+Khóa triển khai được lưu trong GitHub Actions Secrets với tên `CLOUDFLARE_API_TOKEN`. Khi cần thay khóa, cập nhật trong **Settings → Secrets and variables → Actions** của kho mã.
+
+</details>
