@@ -1,7 +1,6 @@
 // Trang cuối dùng chung bản thảo và nguồn tư liệu với trang đọc.
 ;(() => {
   const page = document.querySelector('#closing')
-  const online = 'https://namtran511.github.io/lnweb/'
   const bibliography = []
   const photos = []
   let count = 0
@@ -47,7 +46,7 @@
             <dt>Hình ảnh</dt>
             <dd>Ảnh tư liệu trích từ bản thảo của nhóm. Tranh bìa, tranh chuyên mục và bộ ký họa được tạo bằng AI.</dd>
             <dt>Thiết kế web</dt>
-            <dd>Codex hỗ trợ dàn trang và lập trình.</dd>
+            <dd>Võ Thị Lê Na</dd>
             <dt>Phông chữ</dt>
             <dd>
               <a href="assets/fonts/lora-license.txt" target="_blank" rel="noopener">Lora</a>,
@@ -67,10 +66,6 @@
         <ol class="end-sources">${photos.join('')}</ol>
       </details>
       <div class="end-editions">
-        <a href="${online}" class="end-online" target="_blank" rel="noopener">
-          <img src="assets/official-qr.svg" width="123" height="123" alt="Mã QR của tạp chí Miền văn">
-          <span>Đọc trực tuyến<span>namtran511.github.io/lnweb/ ↗</span></span>
-        </a>
         <a href="assets/mien-van-so-01.pdf" class="end-download" download>
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
           Tải bản PDF · Số 01

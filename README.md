@@ -49,14 +49,14 @@ Mở [http://127.0.0.1:3000/](http://127.0.0.1:3000/). Nhấn **Ctrl+C** để d
 | `cover.js`, `journeys.js` | Cảnh trên bìa, thư ngỏ và bản đồ |
 | `reader.js`, `reading.js`, `edition.js` | Trình đọc, tóm tắt, ký họa, tìm kiếm và kệ sách |
 | `archive.js`, `quotes.js`, `sound.js` | Phòng tư liệu, trích dẫn và âm thanh |
-| `closing.js`, `assets/` | Trang cuối, hình ảnh, phông chữ, mã QR và PDF |
+| `closing.js`, `assets/` | Trang cuối, hình ảnh, phông chữ và PDF |
 
 Các mô-đun giao diện có tệp CSS cùng tên. Khi thêm hoặc di chuyển đoạn văn trong `issue.js`, hãy kiểm tra lại các chỉ mục đoạn trong mục lục, tóm tắt, trích dẫn và ký họa. Giữ thứ tự bài để các liên kết đã chia sẻ và vị trí đọc đã lưu tiếp tục trỏ đúng bài.
 
 GitHub Pages có thể phục vụ trực tiếp thư mục gốc của nhánh `main`. Sau khi cập nhật, thử mở liên kết trực tiếp đến một bài, lưu bài, tải lại trang và kiểm tra bản PDF trên cả điện thoại lẫn máy tính.
 
 > **Lưu ý khi chia sẻ**
-> Mã QR và đường dẫn ở cuối bản PDF hiện trỏ đến `https://namtran511.github.io/lnweb/`. Để mở đúng phiên bản trong kho này, dùng [đường dẫn Lnweb3](https://namtran511.github.io/Lnweb3/).
+> Đường dẫn ở cuối bản PDF hiện trỏ đến `https://namtran511.github.io/lnweb/`. Để mở đúng phiên bản trong kho này, dùng [đường dẫn Lnweb3](https://namtran511.github.io/Lnweb3/).
 
 ## Nguồn tư liệu
 

@@ -38,12 +38,8 @@
 .end-sources a {display:block;padding-block:11px}
 .end-sources a span+span {display:block;color:var(--muted);font:400 13px/1.65 var(--sans)}
 .end-sources a:hover span+span {color:var(--wine);text-decoration:underline}
-.end-editions,.end-online,.end-download {display:flex;align-items:center}
-.end-editions {justify-content:space-between;padding-block:clamp(24px,2.5vw,40px);border-top:3px double var(--line);gap:20px}
-.end-online {gap:23px;font:500 21px/1.45 var(--serif)}
-.end-online img {outline:1px solid var(--line)}
-.end-online span span {display:block;margin-top:5px;color:var(--wine);font:400 14px/1.6 'IBM Plex Mono',monospace}
-.end-online:hover span span {text-decoration:underline;text-underline-offset:4px}
+.end-editions,.end-download {display:flex;align-items:center}
+.end-editions {justify-content:center;padding-block:clamp(24px,2.5vw,40px);border-top:3px double var(--line)}
 .end-download {justify-content:center;gap:11px;padding:0 24px;min-height:50px;border-radius:3px;font:500 15px/1.6 var(--sans);color:#fff7e9;background:var(--wine);box-shadow:0 3px 7px #5024181f}
 .end-download:hover {background:#692c20;color:#fff7e9;transform:translateY(-2px)}
 .end-download .icon {width:20px}
@@ -53,9 +49,6 @@
   .end-columns section+section {border-left:none;border-top:1px solid var(--line);padding:24px 0 0;margin-top:24px}
   .end-columns h3 {margin-bottom:16px}
   .end-names {font-size:17px}
-  .end-online {gap:16px}
-  .end-online img {width:82px;height:82px}
-  .end-online span span {font-size:13px}
 }
 @media(max-width:700px) {
   .end-letter {padding-block:35px}
@@ -71,8 +64,6 @@
   .end-bibliography p {margin-top:9px}
   .end-sources {column-count:1}
   .end-editions {flex-direction:column;align-items:stretch}
-  .end-online {font-size:18px;gap:14px}
-  .end-online span span {font-size:clamp(10.5px,3vw,13px)}
 }
 @media(max-width:375px) {
   .end-names {grid-template-columns:1fr 1.1fr;gap:8px 6px;letter-spacing:-.01em}
